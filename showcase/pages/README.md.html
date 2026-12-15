@@ -105,7 +105,9 @@ the data of the previous run.</p>
 current Windows user (<a href="showcase/abcshop.ps1.html">showcase/abcshop.ps1</a>, no admin rights). When the showcase is opened
 from this computer, &quot;Open the shop&quot; (green dot: running, grey dot: stopped) runs CHAY_DEMO.bat if the server does not
 answer, and &quot;Show in File Explorer&quot; / &quot;Open in Visual Paradigm&quot; open a file of the project; the handler refuses any
-path outside the project folder. The browser asks once per click, choose Open. To remove the link type:
+path outside the project folder. When Visual Paradigm is already open, a second copy would stop at &quot;Workspace in
+use&quot;, so the handler copies the path of the file instead and says how to open it there (Project &gt; Open, Ctrl+V,
+Enter). The browser asks once per click, choose Open. To remove the link type:
 <code>reg delete &quot;HKCU\Software\Classes\abcshop&quot; /f</code>. After a document changes, rebuild its readable page with
 <code>python showcase/build_pages.py</code>.</p>
 <p>Public copy: https://drake-phamta.github.io/abc-online-shop/ (GitHub Pages; there the shop button opens the live shop

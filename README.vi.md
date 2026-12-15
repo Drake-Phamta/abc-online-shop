@@ -37,7 +37,9 @@ Phần showcase có thể tự khởi động cửa hàng. Mỗi lần chạy, C
 người dùng Windows hiện tại ([showcase/abcshop.ps1](showcase/abcshop.ps1), không cần quyền admin). Khi showcase được mở
 từ máy này, nút "Mở cửa hàng" (chấm xanh: đang chạy, chấm xám: đã dừng) chạy CHAY_DEMO.bat nếu máy chủ không
 phản hồi, còn "Mở trong File Explorer" / "Mở bằng Visual Paradigm" mở một file của dự án; trình xử lý từ chối mọi
-đường dẫn nằm ngoài thư mục dự án. Trình duyệt hỏi một lần cho mỗi lần bấm, hãy chọn Open. Để gỡ kiểu liên kết này:
+đường dẫn nằm ngoài thư mục dự án. Khi Visual Paradigm đang mở, một VP thứ hai sẽ dừng ở "Workspace in use", nên
+trình xử lý chỉ chép đường dẫn của file và nhắc cách mở nó trong VP đang chạy (Project > Open, Ctrl+V, Enter).
+Trình duyệt hỏi một lần cho mỗi lần bấm, hãy chọn Open. Để gỡ kiểu liên kết này:
 `reg delete "HKCU\Software\Classes\abcshop" /f`. Sau khi một tài liệu thay đổi, dựng lại trang đọc được của nó bằng
 `python showcase/build_pages.py`.
 

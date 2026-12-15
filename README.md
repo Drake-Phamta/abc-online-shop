@@ -37,7 +37,9 @@ The showcase can start the shop by itself. On every run CHAY_DEMO.bat registers 
 current Windows user ([showcase/abcshop.ps1](showcase/abcshop.ps1), no admin rights). When the showcase is opened
 from this computer, "Open the shop" (green dot: running, grey dot: stopped) runs CHAY_DEMO.bat if the server does not
 answer, and "Show in File Explorer" / "Open in Visual Paradigm" open a file of the project; the handler refuses any
-path outside the project folder. The browser asks once per click, choose Open. To remove the link type:
+path outside the project folder. When Visual Paradigm is already open, a second copy would stop at "Workspace in
+use", so the handler copies the path of the file instead and says how to open it there (Project > Open, Ctrl+V,
+Enter). The browser asks once per click, choose Open. To remove the link type:
 `reg delete "HKCU\Software\Classes\abcshop" /f`. After a document changes, rebuild its readable page with
 `python showcase/build_pages.py`.
 

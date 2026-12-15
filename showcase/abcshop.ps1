@@ -56,6 +56,22 @@ if ($action -eq "reveal") {
     if (Test-Path -LiteralPath $full -PathType Container) { Run "explorer.exe" ('"' + $full + '"') }
     else { Run "explorer.exe" ('/select,"' + $full + '"') }
 } elseif ([IO.Path]::GetExtension($full) -ieq ".vpp") {
+    # A second Visual Paradigm stops at "Workspace in use" while the first one holds the workspace. So when VP is
+    # already open, the file is opened in it: the path goes to the clipboard, VP comes to the front, and a note says
+    # Project > Open, Ctrl+V, Enter.
+    $vp = Get-Process | Where-Object { $_.MainWindowHandle -ne 0 -and $_.Path -like "*\Visual Paradigm*" } | Select-Object -First 1
+    if ($vp) {
+        $name = [IO.Path]::GetFileName($full)
+        if ($DryRun) { "VP is open (pid $($vp.Id)): copy the path of $name and say how to open it there"; exit 0 }
+        Set-Clipboard -Value $full
+        $shell = New-Object -ComObject WScript.Shell
+        $shell.AppActivate($vp.Id) | Out-Null
+        $note = "Visual Paradigm is already open, and a second copy would stop at 'Workspace in use'.`n`n" +
+                "In Visual Paradigm: Project > Open, press Ctrl+V, then Enter. The path of $name is on the clipboard.`n`n" +
+                "If VP asks whether to save the project that is open: Don't Save."
+        $shell.Popup($note, 0, "ABC Online Shop", 0x40 + 0x40000) | Out-Null
+        exit 0
+    }
     Run $full $null
 } else {
     Refuse "only a .vpp project can be opened"

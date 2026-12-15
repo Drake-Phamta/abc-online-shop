@@ -105,7 +105,9 @@ dữ liệu của lần chạy trước.</p>
 người dùng Windows hiện tại (<a href="showcase/abcshop.ps1.html">showcase/abcshop.ps1</a>, không cần quyền admin). Khi showcase được mở
 từ máy này, nút &quot;Mở cửa hàng&quot; (chấm xanh: đang chạy, chấm xám: đã dừng) chạy CHAY_DEMO.bat nếu máy chủ không
 phản hồi, còn &quot;Mở trong File Explorer&quot; / &quot;Mở bằng Visual Paradigm&quot; mở một file của dự án; trình xử lý từ chối mọi
-đường dẫn nằm ngoài thư mục dự án. Trình duyệt hỏi một lần cho mỗi lần bấm, hãy chọn Open. Để gỡ kiểu liên kết này:
+đường dẫn nằm ngoài thư mục dự án. Khi Visual Paradigm đang mở, một VP thứ hai sẽ dừng ở &quot;Workspace in use&quot;, nên
+trình xử lý chỉ chép đường dẫn của file và nhắc cách mở nó trong VP đang chạy (Project &gt; Open, Ctrl+V, Enter).
+Trình duyệt hỏi một lần cho mỗi lần bấm, hãy chọn Open. Để gỡ kiểu liên kết này:
 <code>reg delete &quot;HKCU\Software\Classes\abcshop&quot; /f</code>. Sau khi một tài liệu thay đổi, dựng lại trang đọc được của nó bằng
 <code>python showcase/build_pages.py</code>.</p>
 <p>Bản công khai: https://drake-phamta.github.io/abc-online-shop/ (GitHub Pages; ở đó nút mở cửa hàng mở shop đang chạy khi
