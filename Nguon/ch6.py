@@ -634,7 +634,7 @@ p(f"An analysis is only useful if it shows where a change lands. Table {nt()} fo
   keep=True)
 table("Four changes traced through the artifacts they touch", [
     ["Change", "Requirements and models", "Code", "Database", "Tests"],
-    ["An order above 10,000,000 VND needs the manager's approval", f"BR14; a state AWAITING_APPROVAL in Tables {T_STATES} and {T_TRANS}; a manager use case; A5 and G2c", "OrderStatus gains the state, its two transitions and the actor MANAGER; Order.place chooses the state above the limit; OrderService.approve; Role gains MANAGER", "The CHECK of Orders.Status lists the new state; OrderEvent records the approval; no new table", "lifecycleFollowsThe​TransitionTable gains the new rows; one new acceptance criterion"],
+    ["An order above 10,000,000 VND needs the manager's approval", f"BR14; a state AWAITING_APPROVAL in Tables {T_STATES} and {T_TRANS}; a manager use case; A5 and G2c", "OrderStatus gains the state, its two transitions and the actor MANAGER; Order.place chooses the state above the limit; OrderService.approve; Role gains MANAGER", "Orders.Status and Staff.Role CHECKs list the new values; OrderEvent records the approval; no new table", "lifecycleFollowsThe​TransitionTable gains the new rows; one new acceptance criterion"],
     ["A product sold at a discount for a period", "UC12 Manage Promotions sets it; BR03 stays, a line keeps its price at checkout; Product in D1 and G2a", "Product.currentPrice(now); Cart.addItem and Cart.validate call it instead of getPrice; Order, OrderItem and Totals.of do not change", "Three nullable columns of Product, generated again from D1", "currentPrice inside and outside the period; validationTakesOver​ChangedPrices covers the end of a sale"],
     ["Recommendations on the product page", "A new requirement and a use case that extends UC05 View Product; a sequence like G9", "ProductIndex.similar in ai; RecommendationService.​forProduct in service; OrderDAO.​boughtTogether; a ProductController endpoint; ProductForm.​showRecommendations", "No new table: a self-join of OrderItem; an index on OrderItem(ProductId)", "A SearchTest case for similar; a browser check on the product page"],
     ["SQLite replaced by PostgreSQL", "No use case changes (NFR09); D2 stays, Generate Database is run for PostgreSQL", "Database.open (driver, URL, transaction mode) and Jdbc (generated keys instead of last_insert_rowid); interfaces, services, model and controllers do not change", "The DDL generated again; make_schema.py adds the rules again", "CheckoutFlowTest and SearchTest on the new database; the HTTP and browser checks unchanged"],
@@ -643,7 +643,7 @@ p("Two things stand out. The layers keep the technical changes local: the new da
   "of the data access layer, and the discount stays in the model because BR03 already separates the price on a line "
   "from the current price of the product. And the change that looks smallest to the business, one approval, touches "
   "the most artifacts, because a new state runs through the rules, the transition table, the database and the tests. "
-  "The transition table of BR09 is what keeps it to one place in the code.")
+  "The transition table of BR09 keeps the transitions in one place in the code.")
 
 # ------------------------------------------------------------------------------------------------ 6.14
 h2("6.14. Chapter Summary")

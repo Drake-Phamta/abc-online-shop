@@ -237,10 +237,11 @@ p(f"The context diagram treats the system as one process. The level-1 data flow 
   "six groups of tables of Chapter 4.")
 p(f"A level-1 diagram must be balanced with its context diagram: every flow that crosses the boundary in Figure "
   f"{F_R1} reaches the same external entity here, and no new flow appears. I checked it flow by flow against Table "
-  "2.3. The flows of the staff and the partners keep their names; the customer's two flows are split into the pairs "
-  "of processes 1 to 4, which together carry the same account, search, cart and order data and the same answers.")
-p("Sales Staff and the stores D1 to D5 are drawn twice, next to the processes that use them, as the note in the "
-  "figure says, so that no flow crosses the page. A store is only ever connected to a process: no entity reads a "
+  "2.3. Every flow keeps its name except three. The customer's two flows are divided among the pairs of processes 1 "
+  "to 4, which together carry the same account, search, cart and order data and the same answers, and the flow out "
+  "to Sales Staff becomes customer records from process 1 and orders to process from process 5.")
+p("Sales Staff and the stores D1 to D5 are drawn twice, next to the processes that use them, to keep the flows "
+  "short, as the note in the figure says. A store is only ever connected to a process: no entity reads a "
   "store and no data flows between two stores, the two mistakes I checked first. Where two flows still cross, the "
   "vertical one is drawn with a gap.")
 p("The DFD follows where data comes from and where it is kept, not who does a step or when, which the activity "

@@ -19,7 +19,7 @@
     <a class="vbtn" data-github="Nguon/ch2.py" hidden data-i18n="github">View on GitHub</a>
   </span>
 </header>
-<div class="codewrap"><p class="codeinfo"><span data-num="259" data-i18n="lines">259 lines</span> · 23,706 bytes · Python</p><div class="code">
+<div class="codewrap"><p class="codeinfo"><span data-num="260" data-i18n="lines">260 lines</span> · 23,797 bytes · Python</p><div class="code">
 <div class="ln" id="L1"><a href="#L1">1</a><span><span class="c1"># -*- coding: utf-8 -*-</span></span></div>
 <div class="ln" id="L2"><a href="#L2">2</a><span><span class="c1"># CHAPTER 2. ANALYSIS  (the Analysis file vp/1_Analysis.vpp: class diagram, activity diagrams, context diagram)</span></span></div>
 <div class="ln" id="L3"><a href="#L3">3</a><span> </span></div>
@@ -259,26 +259,27 @@
 <div class="ln" id="L237"><a href="#L237">237</a><span>  <span class="s2">&quot;six groups of tables of Chapter 4.&quot;</span><span class="p">)</span></span></div>
 <div class="ln" id="L238"><a href="#L238">238</a><span><span class="n">p</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;A level-1 diagram must be balanced with its context diagram: every flow that crosses the boundary in Figure &quot;</span></span></div>
 <div class="ln" id="L239"><a href="#L239">239</a><span>  <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">F_R1</span><span class="si">}</span><span class="s2"> reaches the same external entity here, and no new flow appears. I checked it flow by flow against Table &quot;</span></span></div>
-<div class="ln" id="L240"><a href="#L240">240</a><span>  <span class="s2">&quot;2.3. The flows of the staff and the partners keep their names; the customer&#39;s two flows are split into the pairs &quot;</span></span></div>
-<div class="ln" id="L241"><a href="#L241">241</a><span>  <span class="s2">&quot;of processes 1 to 4, which together carry the same account, search, cart and order data and the same answers.&quot;</span><span class="p">)</span></span></div>
-<div class="ln" id="L242"><a href="#L242">242</a><span><span class="n">p</span><span class="p">(</span><span class="s2">&quot;Sales Staff and the stores D1 to D5 are drawn twice, next to the processes that use them, as the note in the &quot;</span></span></div>
-<div class="ln" id="L243"><a href="#L243">243</a><span>  <span class="s2">&quot;figure says, so that no flow crosses the page. A store is only ever connected to a process: no entity reads a &quot;</span></span></div>
-<div class="ln" id="L244"><a href="#L244">244</a><span>  <span class="s2">&quot;store and no data flows between two stores, the two mistakes I checked first. Where two flows still cross, the &quot;</span></span></div>
-<div class="ln" id="L245"><a href="#L245">245</a><span>  <span class="s2">&quot;vertical one is drawn with a gap.&quot;</span><span class="p">)</span></span></div>
-<div class="ln" id="L246"><a href="#L246">246</a><span><span class="n">p</span><span class="p">(</span><span class="s2">&quot;The DFD follows where data comes from and where it is kept, not who does a step or when, which the activity &quot;</span></span></div>
-<div class="ln" id="L247"><a href="#L247">247</a><span>  <span class="s2">&quot;diagrams of Section 2.2 show. The AI search is part of process 2 here; Section 3.6 opens it into its own data flow.&quot;</span><span class="p">)</span></span></div>
-<div class="ln" id="L248"><a href="#L248">248</a><span><span class="n">landscape</span><span class="p">()</span></span></div>
-<div class="ln" id="L249"><a href="#L249">249</a><span><span class="n">figure</span><span class="p">(</span><span class="s2">&quot;vp/png/A6.png&quot;</span><span class="p">,</span> <span class="s2">&quot;Level-1 data flow diagram: seven processes, six data stores and the eight external entities of the context diagram (diagram A6)&quot;</span><span class="p">,</span> <span class="n">width_cm</span><span class="o">=</span><span class="mf">25.5</span><span class="p">,</span> <span class="n">max_h_cm</span><span class="o">=</span><span class="mf">15.5</span><span class="p">)</span></span></div>
-<div class="ln" id="L250"><a href="#L250">250</a><span><span class="n">portrait</span><span class="p">()</span></span></div>
-<div class="ln" id="L251"><a href="#L251">251</a><span> </span></div>
-<div class="ln" id="L252"><a href="#L252">252</a><span><span class="n">h2</span><span class="p">(</span><span class="s2">&quot;2.5. Chapter Summary&quot;</span><span class="p">)</span></span></div>
-<div class="ln" id="L253"><a href="#L253">253</a><span><span class="n">p</span><span class="p">(</span><span class="s2">&quot;The Analysis file holds the class diagram with twenty business classes, the activity diagrams of the five &quot;</span></span></div>
-<div class="ln" id="L254"><a href="#L254">254</a><span>  <span class="s2">&quot;central use cases that change data, the context diagram with eight external entities and the level-1 data flow &quot;</span></span></div>
-<div class="ln" id="L255"><a href="#L255">255</a><span>  <span class="s2">&quot;diagram that opens it, besides the As-Is and To-Be processes of Sections 1.6 and 1.8. The main lesson is that &quot;</span></span></div>
-<div class="ln" id="L256"><a href="#L256">256</a><span>  <span class="s2">&quot;the models check each other: the class model found the product problem that the use case text hid, the activity &quot;</span></span></div>
-<div class="ln" id="L257"><a href="#L257">257</a><span>  <span class="s2">&quot;of UC07 showed that payment is conditional, and the tracking flow asked for a status history that no class held. &quot;</span></span></div>
-<div class="ln" id="L258"><a href="#L258">258</a><span>  <span class="s2">&quot;Chapter 4 continues the class diagram into the Data Model file, after Chapter 3 applies the same analysis to the &quot;</span></span></div>
-<div class="ln" id="L259"><a href="#L259">259</a><span>  <span class="s2">&quot;AI feature of the shop.&quot;</span><span class="p">)</span></span></div>
+<div class="ln" id="L240"><a href="#L240">240</a><span>  <span class="s2">&quot;2.3. Every flow keeps its name except three. The customer&#39;s two flows are divided among the pairs of processes 1 &quot;</span></span></div>
+<div class="ln" id="L241"><a href="#L241">241</a><span>  <span class="s2">&quot;to 4, which together carry the same account, search, cart and order data and the same answers, and the flow out &quot;</span></span></div>
+<div class="ln" id="L242"><a href="#L242">242</a><span>  <span class="s2">&quot;to Sales Staff becomes customer records from process 1 and orders to process from process 5.&quot;</span><span class="p">)</span></span></div>
+<div class="ln" id="L243"><a href="#L243">243</a><span><span class="n">p</span><span class="p">(</span><span class="s2">&quot;Sales Staff and the stores D1 to D5 are drawn twice, next to the processes that use them, to keep the flows &quot;</span></span></div>
+<div class="ln" id="L244"><a href="#L244">244</a><span>  <span class="s2">&quot;short, as the note in the figure says. A store is only ever connected to a process: no entity reads a &quot;</span></span></div>
+<div class="ln" id="L245"><a href="#L245">245</a><span>  <span class="s2">&quot;store and no data flows between two stores, the two mistakes I checked first. Where two flows still cross, the &quot;</span></span></div>
+<div class="ln" id="L246"><a href="#L246">246</a><span>  <span class="s2">&quot;vertical one is drawn with a gap.&quot;</span><span class="p">)</span></span></div>
+<div class="ln" id="L247"><a href="#L247">247</a><span><span class="n">p</span><span class="p">(</span><span class="s2">&quot;The DFD follows where data comes from and where it is kept, not who does a step or when, which the activity &quot;</span></span></div>
+<div class="ln" id="L248"><a href="#L248">248</a><span>  <span class="s2">&quot;diagrams of Section 2.2 show. The AI search is part of process 2 here; Section 3.6 opens it into its own data flow.&quot;</span><span class="p">)</span></span></div>
+<div class="ln" id="L249"><a href="#L249">249</a><span><span class="n">landscape</span><span class="p">()</span></span></div>
+<div class="ln" id="L250"><a href="#L250">250</a><span><span class="n">figure</span><span class="p">(</span><span class="s2">&quot;vp/png/A6.png&quot;</span><span class="p">,</span> <span class="s2">&quot;Level-1 data flow diagram: seven processes, six data stores and the eight external entities of the context diagram (diagram A6)&quot;</span><span class="p">,</span> <span class="n">width_cm</span><span class="o">=</span><span class="mf">25.5</span><span class="p">,</span> <span class="n">max_h_cm</span><span class="o">=</span><span class="mf">15.5</span><span class="p">)</span></span></div>
+<div class="ln" id="L251"><a href="#L251">251</a><span><span class="n">portrait</span><span class="p">()</span></span></div>
+<div class="ln" id="L252"><a href="#L252">252</a><span> </span></div>
+<div class="ln" id="L253"><a href="#L253">253</a><span><span class="n">h2</span><span class="p">(</span><span class="s2">&quot;2.5. Chapter Summary&quot;</span><span class="p">)</span></span></div>
+<div class="ln" id="L254"><a href="#L254">254</a><span><span class="n">p</span><span class="p">(</span><span class="s2">&quot;The Analysis file holds the class diagram with twenty business classes, the activity diagrams of the five &quot;</span></span></div>
+<div class="ln" id="L255"><a href="#L255">255</a><span>  <span class="s2">&quot;central use cases that change data, the context diagram with eight external entities and the level-1 data flow &quot;</span></span></div>
+<div class="ln" id="L256"><a href="#L256">256</a><span>  <span class="s2">&quot;diagram that opens it, besides the As-Is and To-Be processes of Sections 1.6 and 1.8. The main lesson is that &quot;</span></span></div>
+<div class="ln" id="L257"><a href="#L257">257</a><span>  <span class="s2">&quot;the models check each other: the class model found the product problem that the use case text hid, the activity &quot;</span></span></div>
+<div class="ln" id="L258"><a href="#L258">258</a><span>  <span class="s2">&quot;of UC07 showed that payment is conditional, and the tracking flow asked for a status history that no class held. &quot;</span></span></div>
+<div class="ln" id="L259"><a href="#L259">259</a><span>  <span class="s2">&quot;Chapter 4 continues the class diagram into the Data Model file, after Chapter 3 applies the same analysis to the &quot;</span></span></div>
+<div class="ln" id="L260"><a href="#L260">260</a><span>  <span class="s2">&quot;AI feature of the shop.&quot;</span><span class="p">)</span></span></div>
 </div></div>
 </body>
 </html>

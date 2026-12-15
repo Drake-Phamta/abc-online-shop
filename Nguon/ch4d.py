@@ -217,13 +217,13 @@ p(f"The tables of Figure {F_D2} did not come from normalization. They came from 
 h3("4.4.1. From an order slip to third normal form")
 p(f"A slip holds one order: the customer, the delivery address, a list of lines and the amounts. Written as one "
   f"relation it is not even in first normal form, because the lines are a repeating group inside the row. Table "
-  f"{nt()} shows the steps; the key of each relation is named after it.", keep=True)
+  f"{nt()} shows the steps; in each relation the key comes first.", keep=True)
 T_NORM = table("Normalizing the order slip", [
     ["Form", "Relations", "What the step removes"],
     ["Unnormalized", "OrderSlip(OrderNo, OrderDate, Status, CustomerEmail, CustomerName, CustomerPhone, DeliveryAddress, Lines{Sku, ProductName, UnitPrice, Quantity}, Subtotal, Discount, ShippingFee, Total)", "Nothing yet: one row holds a list of lines."],
     ["1NF", "OrderLine(OrderNo, Sku, OrderDate, Status, CustomerEmail, CustomerName, CustomerPhone, DeliveryAddress, ProductName, UnitPrice, Quantity, Subtotal, Discount, ShippingFee, Total), key (OrderNo, Sku)", "The repeating group: one row for each line, so every column holds one value."],
     ["2NF", "Order(OrderNo, OrderDate, Status, CustomerEmail, CustomerName, CustomerPhone, DeliveryAddress, Subtotal, Discount, ShippingFee, Total); OrderLine(OrderNo, Sku, ProductName, UnitPrice, Quantity); Product(Sku, Name, Price)", "Partial dependencies: the order columns depend on OrderNo alone, the current name and price of a product on Sku alone."],
-    ["3NF", "Customer(CustomerEmail, CustomerName, CustomerPhone); Order(OrderNo, CustomerEmail, OrderDate, Status, DeliveryAddress, Subtotal, Discount, ShippingFee, Total); OrderLine and Product as in 2NF", "The transitive dependency OrderNo → CustomerEmail → CustomerName, CustomerPhone."],
+    ["3NF", "Customer(CustomerEmail, CustomerName, CustomerPhone); Order(OrderNo, CustomerEmail, OrderDate, Status, DeliveryAddress, Subtotal, Discount, ShippingFee, Total); OrderLine and Product as in 2NF", "The transitive dependency OrderNo → CustomerEmail → CustomerName, CustomerPhone. The derived Total stays on purpose (Section 4.4.2)."],
     ["Generated", f"Customer, Address, Orders, OrderItem and Product of Figure {F_D2}", "Nothing more: the same split, with ids as keys and the address as a table of its own."],
 ], [1.9, 9.4, 4.7], size=8.5)
 p(f"Two things in Table {T_NORM} needed a decision. The name and the unit price stay on the line after the 2NF step, "
@@ -245,12 +245,17 @@ p(f"Table {nt()} states the candidate keys, the functional dependencies and the 
   "adds by hand.", keep=True)
 table("Keys, functional dependencies and constraints of Orders and OrderItem", [
     ["Table", "Candidate keys", "Functional dependencies", "Integrity constraints"],
-    ["Orders", "OrderId only; the code ORD-000123 that a customer sees is formatted from it, so it is not a second key", "OrderId → CustomerId, AddressId, OrderDate, Status, PaymentMethod, Subtotal, Discount, ShippingFee, TotalAmount; and Subtotal, Discount, ShippingFee → TotalAmount", "Primary key; foreign keys to Customer and Address; NOT NULL on every column; CHECK on Status (seven states) and PaymentMethod (CARD, COD), Subtotal > 0, Discount >= 0, ShippingFee >= 0 and TotalAmount = Subtotal - Discount + ShippingFee"],
+    ["Orders", "OrderId only; the code ORD-000123 that a customer sees is formatted from it, so it is not a second key", "OrderId → CustomerId, AddressId, OrderDate, Status, PaymentMethod, Subtotal, Discount, ShippingFee, TotalAmount; Subtotal, Discount, ShippingFee → TotalAmount; and AddressId → CustomerId (BR06)","Primary key; foreign keys to Customer and Address; NOT NULL on every column; CHECK on Status (seven states) and PaymentMethod (CARD, COD), Subtotal > 0, Discount >= 0, ShippingFee >= 0 and TotalAmount = Subtotal - Discount + ShippingFee"],
     ["OrderItem", "OrderItemId, and (OrderId, ProductId), because a product appears once in an order", "OrderItemId → OrderId, ProductId, ProductName, Quantity, UnitPrice; (OrderId, ProductId) → the same columns", "Primary key; foreign keys to Orders and Product; UNIQUE (OrderId, ProductId); CHECK Quantity > 0 and UnitPrice > 0; NOT NULL on every column"],
 ], [1.9, 3.6, 5.3, 5.2], size=9)
-p("Orders is in third normal form except for one dependency that I kept on purpose: TotalAmount follows from the "
-  "other three amounts. It is the amount the customer confirmed at checkout and the amount the payment provider "
-  "charges, so I store it and let the CHECK guarantee that it cannot disagree with its parts. An order of five "
+p("Orders is in third normal form except for two dependencies that I kept on purpose. TotalAmount follows from the "
+  "other three amounts; it is the amount the customer confirmed at checkout and the amount the payment provider "
+  "charges, so I store it and let the CHECK guarantee that it cannot disagree with its parts. CustomerId follows "
+  "from AddressId, because an order may only use an address of its own customer (BR06, checked in Order.place); I "
+  "keep it because the order history and the check of BR08 read the owner of an order from this column without "
+  "going through Address. The discount and the shipping fee are not dependencies of this kind: they follow from the "
+  "customer's discount rate and the fee rule of BR04 as they were at checkout, and both can change later, so the "
+  "order keeps the amounts it was charged, as a line keeps its price. An order of five "
   "products is one row of Orders and five rows of OrderItem, linked by the foreign key OrderId, and the DAO reads it "
   "back in that shape: OrderDAOImpl.findById (Section 6.4) reads the row of Orders and then the lines, events, "
   "payments and shipment with the same OrderId, and builds one Order object that holds them in lists. The object "

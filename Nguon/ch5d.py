@@ -645,11 +645,12 @@ p("Three things stop the skeleton before any method body matters. The generator 
   "enumerations. For Role and PaymentMethod that only gives empty types, but OrderStatus and DetailKind also have "
   "operations, and Java cannot read an enum body that begins with a method. It cannot write two types of the model: "
   "the wildcard of List<?> comes out as List<_>, which Java has refused since version 9, and the varargs parameter "
-  "Role... of CurrentUser.require comes out as a parameter of type Object and a broken import line. And it imports "
-  "only the classes of the model, so after those five corrections 226 names are still unknown: the Java and Spring "
-  "types such as List, HttpSession, Map, Optional and LocalDateTime, the nested types such as OrderDAO.OrderSummary, "
-  "and the map types that the generator writes with two underscores. Even a skeleton that compiled would do nothing, "
-  "because 153 of its 157 methods throw UnsupportedOperationException.")
+  "Role... of CurrentUser.require comes out as a parameter of type Object and a broken import line. And apart from "
+  "java.util.Vector it imports only the classes of the model, so after those five corrections javac still cannot "
+  "find a symbol 226 times: the Java and Spring types such as List, HttpSession, Map, Optional and LocalDateTime, the "
+  "nested types such as OrderSummary, and the map types that the generator writes with two underscores. Even a "
+  "skeleton that compiled would do nothing: every method body except three getters throws "
+  "UnsupportedOperationException.")
 p(f"The real question is therefore how the running code relates to this skeleton. Table {nt()} follows one "
   "operation through every stage: Cart.addItem, the operation that the class design links to Product.", keep=True)
 def path_cell(s):

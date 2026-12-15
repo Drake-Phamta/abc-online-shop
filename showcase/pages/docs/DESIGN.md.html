@@ -90,7 +90,7 @@ still have the same tables, columns, types, NOT NULL, keys and foreign keys.</p>
 <td>OrderItem</td>
 <td><code>OrderItem</code> with <code>UnitPrice</code> and the <code>ProductName</code> snapshot</td>
 <td>UNIQUE (<code>OrderId</code>, <code>ProductId</code>); CHECK <code>Quantity &gt; 0</code>, <code>UnitPrice &gt; 0</code></td>
-<td>BR03, 3NF exception explained in the essay</td>
+<td>BR03: the name and the price at checkout, not a copy of <code>Product</code> (essay Section 4.4.1)</td>
 </tr>
 <tr>
 <td>OrderEvent</td>
@@ -119,9 +119,11 @@ still have the same tables, columns, types, NOT NULL, keys and foreign keys.</p>
 </tbody>
 </table></div>
 <p>Normalisation: 1NF (atomic columns, repeating groups in own tables), 2NF (single-column keys; the composite UNIQUE
-keys are not primary keys), 3NF except two intended historical values (<code>OrderItem.UnitPrice</code>,
-<code>OrderItem.ProductName</code>) and the stored totals of an order, which equal the computed values at checkout and are
-guarded by a CHECK.</p>
+keys are not primary keys), 3NF except two dependencies of <code>Orders</code> that are kept on purpose (essay Section 4.4.2):
+<code>TotalAmount</code> follows from the other three amounts and is guarded by a CHECK, and <code>CustomerId</code> follows from
+<code>AddressId</code> (BR06) and is kept so that the order history and BR08 read the owner of an order directly. The name and
+the price on <code>OrderItem</code> are not among them: they are the facts at checkout, which depend on the order and the
+product together (BR03).</p>
 <h2 id="3-packages-and-classes-three-layers">3. Packages and classes (three layers)</h2>
 <p>The design classes in VP (diagrams G1 to G4b and G8, folder &quot;5 Design&quot; of <code>vp/3_Design.vpp</code>) and the code have the
 same packages, classes, attributes and operations; <code>tests/design_vs_code.py</code> checks this against the compiled classes

@@ -33,16 +33,18 @@ still have the same tables, columns, types, NOT NULL, keys and foreign keys.
 | Address | `Address` with recipient and phone | CHECK `IsDefault` in 0, 1 | delivery needs a receiver |
 | Cart, CartItem | `Cart`, `CartItem` | UNIQUE `Cart.CustomerId`; UNIQUE (`CartId`, `ProductId`); CHECK `Quantity > 0`; ON DELETE CASCADE from `Cart` | BR02 |
 | Order | `Orders` with status, payment method, subtotal, discount, shipping fee, total | CHECK `TotalAmount = Subtotal - Discount + ShippingFee`; CHECK on the seven states | BR04 stored as a checked fact, BR09 |
-| OrderItem | `OrderItem` with `UnitPrice` and the `ProductName` snapshot | UNIQUE (`OrderId`, `ProductId`); CHECK `Quantity > 0`, `UnitPrice > 0` | BR03, 3NF exception explained in the essay |
+| OrderItem | `OrderItem` with `UnitPrice` and the `ProductName` snapshot | UNIQUE (`OrderId`, `ProductId`); CHECK `Quantity > 0`, `UnitPrice > 0` | BR03: the name and the price at checkout, not a copy of `Product` (essay Section 4.4.1) |
 | OrderEvent | `OrderEvent` | | the history that UC09 shows |
 | Payment and its subclasses PayCash, PayCredit | `Payment`, `PayCash`, `PayCredit` (last 4, expiry, provider token) | CHECK `Method`, `Amount > 0`, `Status` | BR07: no column for the card number |
 | Shipping | `Shipping` | UNIQUE `OrderId`, UNIQUE `TrackingNumber` | BR10 |
 | Staff | `Staff` with role | UNIQUE `Email`; CHECK `Role` in SALES, WAREHOUSE | actors of UC14, UC15 need accounts (UC02), BR13 |
 
 Normalisation: 1NF (atomic columns, repeating groups in own tables), 2NF (single-column keys; the composite UNIQUE
-keys are not primary keys), 3NF except two intended historical values (`OrderItem.UnitPrice`,
-`OrderItem.ProductName`) and the stored totals of an order, which equal the computed values at checkout and are
-guarded by a CHECK.
+keys are not primary keys), 3NF except two dependencies of `Orders` that are kept on purpose (essay Section 4.4.2):
+`TotalAmount` follows from the other three amounts and is guarded by a CHECK, and `CustomerId` follows from
+`AddressId` (BR06) and is kept so that the order history and BR08 read the owner of an order directly. The name and
+the price on `OrderItem` are not among them: they are the facts at checkout, which depend on the order and the
+product together (BR03).
 
 ## 3. Packages and classes (three layers)
 

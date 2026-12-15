@@ -171,7 +171,7 @@ p(f"The problems are easier to see in the process than in a list. Figure {nf(1)}
   "after Section 1.8) draws how an order travels today as a BPMN collaboration: a pool for each participant, a lane "
   "for each role of the shop, solid sequence flows inside a pool and dashed message flows between pools. The website "
   "already takes the order, but everything after it is done by hand. A sales clerk checks the order slip and takes "
-  "the payment, the warehouse updates the stock only after it has packed the goods, the clerk passes the delivery "
+  "the payment, the warehouse then updates the stock by hand and packs the goods, the clerk passes the delivery "
   "status on to the customer, and the manager builds the report from the records that this flow leaves behind.")
 p(f"Four of the problems in Table {T_PROB} have a visible place in the figure. The stock is updated after the sale, so a "
   "second customer can buy what is already gone (outdated inventory information). The order and the payment are "
@@ -210,7 +210,7 @@ h3("1.8.1. The To-Be Process")
 p(f"Figure {nf(2)} (diagram B2) is the same process with the system in it: the participants and the staff lanes of "
   "Figure " + nf(1) + " stay, the shop system is a new lane, and five things change:", keep=True)
 num(1, "The system checks the cart and reserves the stock when the order is placed (objective 2, FR09, FR15, FR16), "
-       "so the warehouse no longer updates the stock after packing and nobody can buy what is already reserved.")
+       "so the warehouse no longer updates the stock by hand and nobody can buy what is already reserved.")
 num(2, "The system sends the payment request and records the provider's answer against the order (objectives 3 and "
        "5, FR14). An order paid on delivery skips this step, and its cash payment is recorded at delivery.")
 num(3, "The staff work from the orders in the system: sales starts a paid order, the warehouse packs it, and sales "

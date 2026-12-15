@@ -32,16 +32,17 @@ vẫn cùng bảng, cột, kiểu, NOT NULL, khoá và khoá ngoại.
 | Address | `Address` có người nhận và số điện thoại | CHECK `IsDefault` thuộc 0, 1 | giao hàng cần có người nhận |
 | Cart, CartItem | `Cart`, `CartItem` | UNIQUE `Cart.CustomerId`; UNIQUE (`CartId`, `ProductId`); CHECK `Quantity > 0`; ON DELETE CASCADE từ `Cart` | BR02 |
 | Order | `Orders` với trạng thái, phương thức thanh toán, tạm tính, giảm giá, phí vận chuyển, tổng | CHECK `TotalAmount = Subtotal - Discount + ShippingFee`; CHECK bảy trạng thái | BR04 được lưu thành dữ kiện có kiểm tra, BR09 |
-| OrderItem | `OrderItem` với `UnitPrice` và bản chụp `ProductName` | UNIQUE (`OrderId`, `ProductId`); CHECK `Quantity > 0`, `UnitPrice > 0` | BR03, ngoại lệ 3NF được giải thích trong tiểu luận |
+| OrderItem | `OrderItem` với `UnitPrice` và bản chụp `ProductName` | UNIQUE (`OrderId`, `ProductId`); CHECK `Quantity > 0`, `UnitPrice > 0` | BR03: tên và giá lúc thanh toán, không phải bản sao của `Product` (tiểu luận mục 4.4.1) |
 | OrderEvent | `OrderEvent` | | lịch sử mà UC09 hiển thị |
 | Payment và các lớp con PayCash, PayCredit | `Payment`, `PayCash`, `PayCredit` (bốn số cuối, ngày hết hạn, token của nhà cung cấp) | CHECK `Method`, `Amount > 0`, `Status` | BR07: không có cột cho số thẻ |
 | Shipping | `Shipping` | UNIQUE `OrderId`, UNIQUE `TrackingNumber` | BR10 |
 | Staff | `Staff` có vai trò | UNIQUE `Email`; CHECK `Role` thuộc SALES, WAREHOUSE | tác nhân của UC14, UC15 cần tài khoản (UC02), BR13 |
 
 Chuẩn hóa: 1NF (các cột nguyên tử, nhóm lặp tách thành bảng riêng), 2NF (khóa một cột; các khóa UNIQUE gồm nhiều cột
-không phải khóa chính), 3NF trừ hai giá trị lịch sử có chủ ý (`OrderItem.UnitPrice`,
-`OrderItem.ProductName`) và các tổng tiền được lưu của đơn hàng, vốn bằng giá trị tính toán lúc đặt hàng và được
-bảo vệ bởi một ràng buộc CHECK.
+không phải khóa chính), 3NF trừ hai phụ thuộc của `Orders` được giữ có chủ ý (tiểu luận mục 4.4.2): `TotalAmount`
+suy ra từ ba số tiền kia và được một ràng buộc CHECK bảo vệ; `CustomerId` suy ra từ `AddressId` (BR06) và được giữ để
+lịch sử đơn hàng và BR08 đọc trực tiếp chủ của đơn. Tên và giá trên `OrderItem` không thuộc số đó: chúng là dữ kiện lúc
+thanh toán, phụ thuộc cả đơn lẫn sản phẩm (BR03).
 
 ## 3. Package và lớp (ba tầng)
 
