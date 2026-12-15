@@ -9,12 +9,12 @@ p("COURSE ESSAY", bold=True, size=15, align=C, after=14)
 p("FROM REQUIREMENTS TO CODE", bold=True, size=22, align=C, after=6)
 p("Analysis and Design of the ABC Online Shop with AI-Assisted Search", italic=True, size=15, align=C, after=90)
 for label, value in (("Student", "Phạm Tuấn Anh"), ("Student ID", "B23DCDT018"), ("Class", "04"),
-                     ("Version", "V5")):
+                     ("Version", "V6")):
     para = p("", align=L, indent=5.2, after=2)
     runs(para, f"{label}:", bold=True)
     runs(para, f"\t{value}")
     para.paragraph_format.tab_stops.add_tab_stop(Cm(8.3))
-p("Hanoi, November 2026", align=C, before=120, size=13)
+p("Hanoi, December 2026", align=C, before=120, size=13)
 
 # ---------------------------------------------------------------- abstract
 unnumbered("ABSTRACT")
@@ -29,8 +29,8 @@ p("This essay follows one information system, the ABC Online Shop, through the s
   "class. The essay puts these pieces in order, explains the reasoning behind each artifact, and shows where a "
   "decision taken in one phase constrained the next one.")
 p("The main results are a requirements baseline of 14 stakeholder needs, 28 functional and 10 non-functional "
-  "requirements traced to 21 use cases, with seven more requirements for the AI search; 30 diagrams in three Visual "
-  "Paradigm files, from the use cases to the design sequences; a data model of 20 tables that Visual Paradigm "
+  "requirements traced to 21 use cases, with seven more requirements for the AI search; 33 diagrams in three Visual "
+  "Paradigm files, from the business processes to the design sequences; a data model of 20 tables that Visual Paradigm "
   "generated from the class diagram with Synchronize to Entity Relationship Diagram, and the database generated "
   "from it; a design of 80 classes in three layers, 72 in Java and 8 view classes in the browser; and a Java application that implements "
   "nine use cases of the purchase chain and the AI search on that database. Two scripts check that every design "
@@ -100,21 +100,23 @@ p("Three conventions are used throughout. First, requirement and use case identi
   "in Assignment 02, so a reader can follow FR14 from the requirements table in Chapter 1 to the payment use case in "
   "Section 1.21 and the payment classes in Chapter 5. Second, the essay is written in the first person, because many "
   "sections explain choices I made and alternatives I rejected; a design rationale written in the passive voice "
-  "tends to hide exactly the part that is worth reading. Third, a blue bar in the left margin marks every paragraph, "
-  "heading and caption that is new or changed since version V4, which I presented on 12 November 2026; a figure or "
-  "table that only received a new number is not marked. Table 2 lists the changes and the reason for each.", keep=True)
-table("Changes since version V4 (12 November 2026)", [
+  "tends to hide exactly the part that is worth reading. Third, text printed in red is new or changed since the "
+  "version that I demonstrated on 19 November 2026; a figure or table that only received a new number is not red. "
+  "Table 2 lists these changes and the reason for each; its question numbers are those of the oral examination "
+  "question bank of the course [1]. The changes made after the presentation of 12 November were listed in the "
+  "version of 19 November.", keep=True)
+table("Changes since the demonstration of 19 November 2026", [
     ["Change", "Where", "Reason"],
-    ["The models are kept in three Visual Paradigm files, Analysis, Data Model and Design, each adding to the one before", "Introduction; Chapters 2, 4 and 5", "the order of the lecturer's board"],
-    ["The four kinds of product are subclasses of Product (inheritance), like the kinds of customer and of payment", "Section 2.1 (Figure 2.1); Sections 4.1 and 4.2.2; Figure 6.2", "the lecturer's feedback of 12 November"],
-    ["The data model is generated from the class diagram by Synchronize, not drawn, and the tables keep the names that VP gives them", "Sections 4.1 and 4.2.1 (Figures 4.2 to 4.4)", "evaluation item 2: Data Model → DB"],
-    ["Data Model → DB: the table of what Generate Database writes; the rules added by hand", "Sections 4.3 and 5.3", "evaluation item 2"],
-    ["Class design as the analysis classes plus their methods; layers; code generated from the layered model", "Sections 5.1, 5.2 and 5.5", "evaluation items 3 and 4"],
-    ["Business rules BR01 to BR13 and the states of an order", "Section 1.10", "the rules were cited before they were defined"],
-    ["One general use case diagram, then the detailed ones", "Section 1.20", "two overview diagrams were hard to tell apart"],
-    ["Why each attribute is stored, and which data is not stored", "Sections 4.2.3 and 4.2.4", "every column needs a reason"],
-    ["The code next to the screen it produces, with numbered marks", "Section 6.8 (Figures 6.2 to 6.7)", "evaluation item 5: Code + Demo"],
-    ["Removed: the business process and ArchiMate views, the data flow diagram, the analysis sequences and the separate conceptual, logical and physical ERDs", "former Chapters 1, 2 and 4", "not on the board; the generated data model replaces the three ERD levels"],
+    ["Does the code that VP generated run? The skeleton compiled with javac, what it lacks, and one operation followed from the model to the running shop", "Section 5.5.6", "the lecturer's question at the demonstration"],
+    ["All tests run again on 15 December 2026: 24 JUnit tests, 36 HTTP checks and 30 browser checks", "Sections 5.5.6, 6.10 and 6.14", "whether the code runs well today"],
+    ["The business process before and after the system, As-Is and To-Be, in BPMN, with what changes and why", "Sections 1.6.1 and 1.8.1, Figures 1.1 and 1.2", "question 13; business process models in the preparation list"],
+    ["The shop as an information system with its six components; Sections 1.7 to 1.21 read as an SRS", "Section 1.22", "questions 1 and 7"],
+    ["The level-1 data flow diagram, balanced with the context diagram", "Section 2.4", "question 12; DFD in the preparation list"],
+    ["Normalization of an order slip step by step to the generated tables; the anomalies of one combined table; keys, functional dependencies and constraints of the order tables", "Section 4.4", "questions 32 to 35"],
+    ["Aggregation, and why the design does not use it; one element followed through the analysis, data and design models into the code", "Sections 5.1.3 and 5.6", "questions 2 and 38"],
+    ["Four changes traced through requirements, models, code, database and tests", "Section 6.13.1", "questions 10, 25, 39 and 47; WHAT IF in the assessment criteria"],
+    ["Three decisions I would defend, three limitations, and what I would improve in the models, packages, database and architecture", "Conclusion", "question 49"],
+    ["The diagrams B1, B2 and A6 are in all three Visual Paradigm files, which now hold 19, 20 and 32 diagrams", "vp/1_Analysis.vpp, vp/2_DataModel.vpp, vp/3_Design.vpp", "every figure can be opened in VP"],
 ], [7.4, 4.6, 4.0], size=10)
 p("The AI chapter sits in the middle on purpose. AI features such as recommendation and image search are often "
   "presented as separate products. In this essay they are treated as one more set of requirements: they have "

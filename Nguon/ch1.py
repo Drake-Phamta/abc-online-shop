@@ -131,7 +131,7 @@ dash("**Exchanged across the boundary**: registration and login data, order and 
      "delivery data, shipment status, supply data and reports.")
 p("Table 1.4 is the information catalogue. Its value is in the second and third columns: almost every information "
   "item is maintained by one role but used by several others, which is the situation in which separate "
-  "spreadsheets drift apart.", keep=True)
+  "spreadsheets drift apart.")
 table("Information catalogue", [
     ["Information", "Maintained by", "Used by", "Purpose"],
     ["Product / category", "Administrator, staff", "Customer, sales staff, system", "Browsing, search, ordering, catalogue upkeep"],
@@ -151,7 +151,7 @@ p("The case describes seven problems. When I first read them they looked like a 
   "Writing the likely cause next to each one (Table 1.5) showed that they share three root causes: information is kept in separate places, many updates are made by "
   "hand, and data is maintained inconsistently. Together they lead to one central problem, that nobody can trust "
   "the shop's information at the moment a decision is made, and the seven problems are its consequences.", keep=True)
-table("Current problems, likely causes and consequences", [
+T_PROB = table("Current problems, likely causes and consequences", [
     ["Problem", "Likely cause", "Business consequence"],
     ["Inconsistent product information", "Details kept by different staff or in different files", "Conflicting information, time spent on corrections, lower trust"],
     ["Outdated inventory information", "Stock changes updated manually or late", "Orders for unavailable products, cancellations, manual exceptions"],
@@ -165,6 +165,19 @@ p("This changed how I wrote the requirements. Instead of answering each symptom 
   "here, a status screen there), the requirements aim at the root causes: one shared source of data and automated "
   "updates triggered by business events. Most of the functional requirements in Section 1.11 can be read as "
   "\"when event X happens, the system updates record Y\", and that is a direct consequence of the three causes.")
+
+h3("1.6.1. The As-Is Process")
+p(f"The problems are easier to see in the process than in a list. Figure {nf(1)} (diagram B1, on the landscape pages "
+  "after Section 1.8) draws how an order travels today as a BPMN collaboration: a pool for each participant, a lane "
+  "for each role of the shop, solid sequence flows inside a pool and dashed message flows between pools. The website "
+  "already takes the order, but everything after it is done by hand. A sales clerk checks the order slip and takes "
+  "the payment, the warehouse updates the stock only after it has packed the goods, the clerk passes the delivery "
+  "status on to the customer, and the manager builds the report from the records that this flow leaves behind.")
+p(f"Four of the problems in Table {T_PROB} have a visible place in the figure. The stock is updated after the sale, so a "
+  "second customer can buy what is already gone (outdated inventory information). The order and the payment are "
+  "checked by a person (manual order processing). The customer learns the status only from the clerk (unclear order "
+  "status). And the report is assembled afterwards from records (manual sales reporting). The other three are about "
+  "where data is kept, which only the data flow diagram of Section 2.4 shows.")
 
 h2("1.7. Scope, Boundary and Context")
 p("With the problems understood, the next decision is how much of the business the system should cover. I "
@@ -192,6 +205,25 @@ num(4, "Give customers and staff accurate order, payment and shipping status wit
 num(5, "Integrate with the payment and shipping providers while keeping their internal processing outside.")
 num(6, "Produce sales, inventory and order reports directly from current operational data.")
 num(7, "Support controlled promotion and review management linked to products, customers and orders.")
+
+h3("1.8.1. The To-Be Process")
+p(f"Figure {nf(2)} (diagram B2) is the same process with the system in it: the participants and the staff lanes of "
+  "Figure " + nf(1) + " stay, the shop system is a new lane, and five things change:", keep=True)
+num(1, "The system checks the cart and reserves the stock when the order is placed (objective 2, FR09, FR15, FR16), "
+       "so the warehouse no longer updates the stock after packing and nobody can buy what is already reserved.")
+num(2, "The system sends the payment request and records the provider's answer against the order (objectives 3 and "
+       "5, FR14). An order paid on delivery skips this step, and its cash payment is recorded at delivery.")
+num(3, "The staff work from the orders in the system: sales starts a paid order, the warehouse packs it, and sales "
+       "ships it and marks it delivered (objective 3).")
+num(4, "The customer follows the order online, and every change of status reaches the customer without a call to "
+       "the shop (objective 4, FR12, FR18).")
+num(5, "The manager reads sales and stock reports from the shop database that all these steps write (objectives 1 "
+       "and 6, FR23 to FR25), instead of collecting records.")
+p("Each change became requirements in Section 1.11 and use case steps in Section 1.21.")
+landscape()
+F_B1 = figure("vp/png/B1.png", "As-Is business process from order to delivery: the website takes the order and the staff do the rest by hand (diagram B1)", width_cm=26.5, max_h_cm=16)
+F_B2 = figure("vp/png/B2.png", "To-Be business process from order to delivery: the shop system checks the cart, reserves the stock, records the payment and keeps the data that the staff, the customer and the manager read (diagram B2)", width_cm=26.5, max_h_cm=16)
+portrait()
 
 h2("1.9. From Stakeholders to Needs")
 p("Assignment 02 continued from here. Before writing \"the system shall\" statements I wrote one need per "
@@ -253,7 +285,7 @@ h3("1.10.1. Transaction States")
 p("Four records change their status during a sale. Table 1.8 defines the states of each, and Table 1.9 gives the "
   "allowed changes of an order, the transitions that BR09 refers to. Chapter 2 draws them in the activity diagram "
   "of Process Orders, and Chapter 5 turns Table 1.9 into the class OrderStatus.", keep=True)
-table("Transaction state definitions", [
+T_STATES = table("Transaction state definitions", [
     ["Record", "States", "Meaning"],
     ["Product", "ACTIVE, HIDDEN", "Only an ACTIVE product is shown and can be bought (BR01). A hidden product stays in "
                                   "the carts and orders that already have it."],
@@ -268,7 +300,7 @@ table("Transaction state definitions", [
     ["Shipping", "IN_TRANSIT, DELIVERED", "Created when the order is shipped (BR10); DELIVERED when the carrier "
                                            "confirms the delivery."],
 ], [2.2, 4.6, 9.2], size=10)
-table("Allowed status changes of an order", [
+T_TRANS = table("Allowed status changes of an order", [
     ["From", "To", "Who", "What else happens"],
     ["(new)", "PENDING_PAYMENT", "Customer, card", "Order and lines created, stock reserved, cart emptied"],
     ["(new)", "PLACED", "Customer, cash on delivery", "Order and lines created, stock reserved, cart emptied"],
@@ -487,6 +519,20 @@ p("The requirement phase produced a baseline that the rest of the essay builds o
   "business activities, seven problems reduced to three root causes, a scope with a clear boundary around payment "
   "and shipping, fourteen needs, thirteen business rules with the states of an order, twenty-eight functional and "
   "ten non-functional requirements, a MoSCoW plan, a "
-  "traceability table, and the twenty-one use cases with the specification of the six central ones. The lesson I take from this phase is that the quality of a requirement is mostly decided by "
+  "traceability table, and the twenty-one use cases with the specification of the six central ones. Sections 1.7 to "
+  "1.21 together are the software requirements specification of the shop, in the usual order of an SRS: scope and "
+  "boundary, objectives, needs and business rules, functional and non-functional requirements with acceptance "
+  "criteria and priorities, traceability and the use case model. docs/SPEC.md keeps the part that the code "
+  "implements as a file of the project, with the acceptance tests in the Given, When, Then form.")
+p("Seen as an information system, the shop has six components. The people "
+  "are the customers and the four staff roles of Section 1.4; the procedures are the order flow of Section 1.6 and "
+  "the business rules of Section 1.10; the data is the information of Section 1.5, which becomes the twenty tables "
+  "of Chapter 4; the software is the web application of Chapter 6; the hardware is a server and the devices of the "
+  "users; and the network connects them and links the shop to the payment and shipping providers. The To-Be process "
+  f"of Figure {F_B2} shows them working together: a customer places an order from a device, the software checks it "
+  "against the rules and stores it as data on the server, and the staff and the manager work from that data instead "
+  "of from a slip. This course designs two of the six, the software and the data, but the requirements of this "
+  "chapter have to serve all of them.")
+p("The lesson I take from this phase is that the quality of a requirement is mostly decided by "
   "two small things: whether it names a trigger or a measurable condition, and whether it can be traced to a "
   "problem. Both are cheap to check while writing and very expensive to repair after the design is built on top.")

@@ -6,6 +6,18 @@
 VPGEN_RESULT = '''80 generated files; checked 72 classes, 173 fields, 157 methods, 8 view classes, 25 view operations
 the code implements every class, field and method that VP generated'''
 
+# output of tests/compile_generated.py on 15 December 2026 (Section 5.5.6)
+COMPILE_RESULT = '''80 generated files, compiled with javac 17.0.16
+as generated: 5 syntax errors in 4 files
+ CurrentUser.java:4 import Role...; ('.' expected)
+ OrderStatus.java:5 public boolean canMoveTo(OrderStatus aTo, Actor aActor) { (enum constant expected)
+ DetailKind.java:5 public String table() { (enum constant expected)
+ RuleViolation.java:5 private List<_> _details; ('_' is a keyword)
+ RuleViolation.java:11 public List<_> getDetails() { ('_' is a keyword)
+after correcting those in 4 files: 227 errors, 226 of them "cannot find symbol"
+ most missing: List 38, HttpSession 19, Map 15, Optional 13, LocalDateTime 11
+methods: 157 = 153 throw UnsupportedOperationException + 3 getters that return their field + 1 abstract'''
+
 chapter("Design")
 p("This chapter is the Design file, vp/3_Design.vpp. It continues from the Data Model of Chapter 4 and adds what a "
   "program needs: the operations of every class with typed parameters and results, the classes that exist only at "
@@ -139,7 +151,9 @@ p(f"Every stored link of Table {T_RELD} has a foreign key in Table {T_KEYS}. For
   "Order.addressId), with one exception, CartItem to Product, where a Product object is held because a cart line is "
   "always shown with the current name, price and stock of its product. The call-only dependencies, such as Order "
   "using Cart in place(), are not drawn as lines; they are visible in the signatures, and drawing them would double "
-  "the number of arrows without adding information. The notation of all figures is that of UML 2.5 [5].")
+  "the number of arrows without adding information. The notation of all figures is that of UML 2.5 [5]. UML 2.5 "
+  "leaves the meaning of aggregation open, so I did not use it: a part that dies with its whole is a composition, "
+  "any other part an association.")
 
 # ======================================================================= 5.2
 h2("5.2. Layer")
@@ -418,7 +432,7 @@ portrait()
 h2("5.5. Code Generated")
 p("The last step of the lecturer's plan for the design is to generate the code from the layered model of Section 5.2 "
   "and to explain the packages and the class code. Generation gives the structure: packages, classes, fields and method signatures "
-  "come out of the model, and the bodies are empty. The rules, the transactions and the SQL are what a generator "
+  "come out of the model, but not the bodies. The rules, the transactions and the SQL are what a generator "
   "cannot know, so I wrote them into the generated structure by hand, and a script checks after every change that "
   "the code still has everything the generator produced (Section 5.5.5). The code itself is the subject of Chapter 6.")
 
@@ -439,7 +453,8 @@ p("The generator wrote one Java file for every design class, 80 in all, with the
   "(prefixed with __Design, VP's name for the folder \"5 Design\"): 58 files in the folder of their package and the "
   "controllers, services and view classes in the output folder itself, although their package line is the same. "
   "The attributes are fields with the prefix _, the associations fields named after their role, the parameters get "
-  "the prefix a, and every operation is a method whose body throws UnsupportedOperationException. The files are "
+  "the prefix a, and nearly every operation is a method whose body throws UnsupportedOperationException (Section "
+  "5.5.6 counts them). The files are "
   "kept in docs/evidence/vp_codegen_v5. The generated Cart, copied from the file, shows what the generator knows and "
   "what it does not:", keep=True)
 code('''package __Design.vn.ptit.ecom.model.cart;
@@ -618,6 +633,50 @@ p("Writing the code against the model was also a review of it. Three things came
   "transition rules of BR09 in JavaScript instead of asking the server. Each was corrected, and Chapter 6 tells "
   "the three stories (Sections 6.5 and 6.9).")
 
+h3("5.5.6. Does the generated code run?")
+p("At the demonstration of 19 November the lecturer asked whether the code that Visual Paradigm generated runs. It "
+  "does not, and it is not meant to: the generator writes the structure of the program, and the running shop is that "
+  "structure with the bodies written in. I wanted the answer to rest on evidence rather than on my memory of the "
+  "files, so I wrote tests/compile_generated.py. It copies the 80 generated files to a temporary folder, compiles "
+  "them with javac, corrects the syntax errors in the copy, compiles them again and counts what the method bodies "
+  "contain. The generated files themselves stay as VP wrote them. Its output:", keep=True)
+code(COMPILE_RESULT, size=7.5)
+p("Three things stop the skeleton before any method body matters. The generator leaves out the constants of all four "
+  "enumerations. For Role and PaymentMethod that only gives empty types, but OrderStatus and DetailKind also have "
+  "operations, and Java cannot read an enum body that begins with a method. It cannot write two types of the model: "
+  "the wildcard of List<?> comes out as List<_>, which Java has refused since version 9, and the varargs parameter "
+  "Role... of CurrentUser.require comes out as a parameter of type Object and a broken import line. And it imports "
+  "only the classes of the model, so after those five corrections 226 names are still unknown: the Java and Spring "
+  "types such as List, HttpSession, Map, Optional and LocalDateTime, the nested types such as OrderDAO.OrderSummary, "
+  "and the map types that the generator writes with two underscores. Even a skeleton that compiled would do nothing, "
+  "because 153 of its 157 methods throw UnsupportedOperationException.")
+p(f"The real question is therefore how the running code relates to this skeleton. Table {nt()} follows one "
+  "operation through every stage: Cart.addItem, the operation that the class design links to Product.", keep=True)
+def path_cell(s):
+    """A long path in a narrow table cell may break after each slash (zero-width space), never inside a name."""
+    return s.replace("/", "/​")
+
+
+table("One operation from the model to the running shop: Cart.addItem", [
+    ["Stage", "Where", "What it is"],
+    ["Model", f"vp/3_Design.vpp, class Cart in diagram G2a (Figure {F_G2A})", "+addItem(product : Product, quantity : int) : CartItem"],
+    ["Generated", path_cell("docs/evidence/vp_codegen_v5/__Design/vn/ptit/ecom/model/cart/Cart.java"), "The same signature with the prefix a on the parameters, and a body that throws UnsupportedOperationException"],
+    ["Implemented", path_cell("app/src/main/java/vn/ptit/ecom/model/cart/Cart.java") + " (Section 6.5)", "The same signature; the body refuses a product that is not for sale (BR01) and a quantity above the stock (BR02), then adds or merges the line"],
+    ["Checked", "tests/vpgen_vs_code.py and tests/design_vs_code.py", f"The method has the generated parameter and return types, and message 11 of G5 (Figure {F_G5}) names it"],
+    ["Tested", "OrderRulesTest", "addingTheSameProduct​MergesLinesAndRespectsStock (BR02) and hiddenProductsCannotBeAdded (BR01)"],
+    ["Running", "The product page of the shop", "A quantity above the stock is refused with the message of BR02; the HTTP check \"BR02 quantity above stock refused\" asks the same"],
+], [2.6, 5.6, 7.8], size=9, keep=True)
+p("The skeleton is not thrown away after the first generation. I never generate into app/src, because the "
+  "generator would overwrite the bodies. It writes into its own folder, and tests/vpgen_vs_code.py compares that "
+  "folder with the application after every change of the model: a class, field or method that the model gained and "
+  "the code lacks is reported, and so is a parameter or return type that changed. The change then goes into the "
+  "code by hand until the check passes again. Visual Paradigm can also read Java back into a model (Instant "
+  "Reverse). I considered it and left it out, because it turns the direction of this course around and makes the "
+  "code the source of the design.")
+p("Whether the running code works is a question for the tests of Section 6.10, and I ran all of them again on 15 "
+  "December 2026 against the jar of the shop: the 24 JUnit tests, the 36 HTTP checks of tests/smoke_api.py and the "
+  "30 browser checks of tests/e2e/run_e2e.mjs passed.")
+
 h2("5.6. Conclusion")
 p(f"The design started from the twenty analysis classes of the revised diagram and ended with a database of twenty "
   "tables and twenty-two foreign keys and with eighty design classes in three layers, whose Java part of "
@@ -625,7 +684,7 @@ p(f"The design started from the twenty analysis classes of the revised diagram a
   f"it: the tables against the classes through Synchronize (Chapter 4), the design classes against the tables "
   "through the direction of the foreign keys and the ids, the layers against the use cases through the slices of "
   f"Section 5.4, and the code against the diagrams through the checks of Section 5.5.5. Table {nt()} shows how the "
-  "design serves the non-functional requirements of Chapter 1.", keep=True)
+  "design serves the non-functional requirements of Chapter 1.")
 table("Non-functional requirements and the parts of the design that serve them", [
     ["Requirement", "Part of the design"],
     ["NFR09 Maintainability: areas separable", "Three layers with downward dependencies; one service for each area; DAO interfaces between logic and storage; model packages free of cycles"],
@@ -652,6 +711,16 @@ table("Design decisions, rejected alternatives and accepted costs", [
     ["Card number left with the provider", "Store cards and charge them later", "Dependence on the provider for refunds"],
     ["Database generated by VP, rules added by hand and checked by a script", "Typing the schema by hand", "A second step after every generation"],
 ], [5.6, 4.8, 5.6], size=9.5)
+p(f"The difference between analysis and design is easiest to see on one element at a time. Table {nt()} follows "
+  "four of them through the three models and into the code: the analysis says what the shop knows, the data model "
+  "how it is stored, and the design how the program works with it.", keep=True)
+table("One element in the three models and in the code", [
+    ["Element", "Analysis (A10)", "Data model (D1, D2)", "Design (G2a, G2c)", "Code"],
+    ["Price of a product", "price, without a type", "price : Integer with multiplicity 1; column Price NOT NULL", "-price : long, in whole VND", "private final long price; CHECK (Price > 0)"],
+    ["Kinds of product", "Four subclasses of Product", "Table per subclass: four tables keyed by ProductId", "The subclasses override kind() and specs()", "class BookDetail extends Product; ProductDAOImpl.asSubclass"],
+    ["Orders of a customer", "Association places: Customer 1, Order 0..*", "Role names customer and orders; foreign key Orders.CustomerId", "Order keeps customerId : int; Order.place takes a Customer", "OrderService.placeOrder loads the Customer through CustomerDAO"],
+    ["Order total (BR04)", "subtotal, discount, shippingFee, totalAmount of Order", "Four Integer columns of Orders", "Value object Totals with the static operation of(subtotal, rate)", "Order.Totals.of; a CHECK on TotalAmount"],
+], [2.6, 3.0, 3.6, 3.5, 3.3], size=8.5)
 p("Testability follows from the same structure. The model classes can be tested without a database "
   "(OrderRulesTest), and the services and the DAOs together against a real SQLite file (CheckoutFlowTest). The next "
   "chapter describes the code that follows this model, how it was tested, and how the design and the code were kept "

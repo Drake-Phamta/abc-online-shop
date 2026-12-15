@@ -417,17 +417,17 @@ dash("every operation exists with the same name, parameter types and return type
 dash("every view operation exists in the JavaScript class with the same number of parameters (25);")
 dash("every call of the design sequences of UC04, UC06, UC07 and UC08 names an operation of the receiver (48);")
 dash("no class of the ai package imports another part of the application (6 files).")
-p("On 18 November 2026 it printed \"design and code agree\"; its exit code is the number of problems, so it can stop "
+p("On 15 December 2026 it printed \"design and code agree\"; its exit code is the number of problems, so it can stop "
   "a build. The only correction it made me apply was a name: the seven DAO implementations called their JDBC field "
   "conn and the design says connection (commit 5df0074). Its limit is that it checks that an operation exists, not "
   "that anyone calls it. A search for callers showed that the design operation Product.isAvailable passed the check "
   "and was never called, because the cart compared the stock itself. Cart.validate now asks the product, and the "
   "cart only names the reason.")
 p("A second check starts from the code that Visual Paradigm generated, not from the model. The Instant Generator "
-  "(Section 5.5) wrote one Java file for each of the 80 design classes into docs/evidence/vp_codegen_v5, with empty "
-  "bodies. tests/vpgen_vs_code.py checks that the application has every generated class, field and method with the "
+  "(Section 5.5) wrote one Java file for each of the 80 design classes into docs/evidence/vp_codegen_v5, with "
+  "placeholder bodies. tests/vpgen_vs_code.py checks that the application has every generated class, field and method with the "
   "same types, and every method of a generated view class in its JavaScript module. The generator writes each "
-  "attribute with the prefix \"_\", which the check strips. On 18 November 2026 it printed:", keep=True)
+  "attribute with the prefix \"_\", which the check strips. On 15 December 2026 it printed:", keep=True)
 code('''80 generated files; checked 72 classes, 173 fields, 157 methods, 8 view classes, 25 view operations
 the code implements every class, field and method that VP generated''', size=8.5)
 p("The two checks look at the model from two sides: the first reads the model, the second reads what the generator "
@@ -475,7 +475,8 @@ p(f"The commit touched 16 files (489 lines added, 220 removed): OrderController 
 
 # ------------------------------------------------------------------------------------------------ 6.10
 h2("6.10. Testing")
-p("I tested at four levels, and everything passed on 18 November 2026, on the database generated from the data model. "
+p("I tested at four levels, and everything passed on 18 November 2026 and again on 15 December 2026, on the database "
+  "generated from the data model. "
   "Unit: OrderRulesTest, 9 tests on Cart, Order, "
   "Totals and OrderStatus without a database or a web server. Integration: CheckoutFlowTest, 5 tests through MockMvc "
   "on controller, service, DAO and a real SQLite file built from schema.sql and seed.sql, and SearchTest, 10 tests of "
@@ -614,7 +615,7 @@ table("Acceptance criteria of the AI search and the tests that show them", [
 h2("6.13. Limitations and Future Work")
 p(f"Table {next_tab()} states what the application does not do, what that means today and what I would do next. Every "
   "limitation sits in one place, and none of the next steps changes the layers.", keep=True)
-table("Limitations of the application and the next steps", [
+T_LIM = table("Limitations of the application and the next steps", [
     ["Limitation", "What it means now", "Next step"],
     ["Nine of 21 use cases", "no registration (customers are seeded), reviews, promotions, reports or supplier input", "add each as a service, a model rule and a DAO"],
     ["SQLite", "one writer at a time; every service call, even a read, takes the write lock", "PostgreSQL behind the DAO interfaces, with indexes"],
@@ -626,6 +627,24 @@ table("Limitations of the application and the next steps", [
     ["Test gaps", "views tested only through the browser run, DAOs only through the services; no accessibility audit, no load test", "a test per SQL statement; an accessibility check"],
 ], [3.2, 7.0, 5.8], size=9)
 
+h3("6.13.1. Four changes and what they touch")
+p(f"An analysis is only useful if it shows where a change lands. Table {nt()} follows four changes, one of each kind: "
+  "a new business rule, a new requirement, a new feature and a new database system. For each it names the artifacts "
+  "in the order I would change them: requirement and models first, then the code, the database and the tests.",
+  keep=True)
+table("Four changes traced through the artifacts they touch", [
+    ["Change", "Requirements and models", "Code", "Database", "Tests"],
+    ["An order above 10,000,000 VND needs the manager's approval", f"BR14; a state AWAITING_APPROVAL in Tables {T_STATES} and {T_TRANS}; a manager use case; A5 and G2c", "OrderStatus gains the state, its two transitions and the actor MANAGER; Order.place chooses the state above the limit; OrderService.approve; Role gains MANAGER", "The CHECK of Orders.Status lists the new state; OrderEvent records the approval; no new table", "lifecycleFollowsThe​TransitionTable gains the new rows; one new acceptance criterion"],
+    ["A product sold at a discount for a period", "UC12 Manage Promotions sets it; BR03 stays, a line keeps its price at checkout; Product in D1 and G2a", "Product.currentPrice(now); Cart.addItem and Cart.validate call it instead of getPrice; Order, OrderItem and Totals.of do not change", "Three nullable columns of Product, generated again from D1", "currentPrice inside and outside the period; validationTakesOver​ChangedPrices covers the end of a sale"],
+    ["Recommendations on the product page", "A new requirement and a use case that extends UC05 View Product; a sequence like G9", "ProductIndex.similar in ai; RecommendationService.​forProduct in service; OrderDAO.​boughtTogether; a ProductController endpoint; ProductForm.​showRecommendations", "No new table: a self-join of OrderItem; an index on OrderItem(ProductId)", "A SearchTest case for similar; a browser check on the product page"],
+    ["SQLite replaced by PostgreSQL", "No use case changes (NFR09); D2 stays, Generate Database is run for PostgreSQL", "Database.open (driver, URL, transaction mode) and Jdbc (generated keys instead of last_insert_rowid); interfaces, services, model and controllers do not change", "The DDL generated again; make_schema.py adds the rules again", "CheckoutFlowTest and SearchTest on the new database; the HTTP and browser checks unchanged"],
+], [2.8, 3.5, 4.7, 2.7, 2.3], size=8.5)
+p("Two things stand out. The layers keep the technical changes local: the new database system stays in two classes "
+  "of the data access layer, and the discount stays in the model because BR03 already separates the price on a line "
+  "from the current price of the product. And the change that looks smallest to the business, one approval, touches "
+  "the most artifacts, because a new state runs through the rules, the transition table, the database and the tests. "
+  "The transition table of BR09 is what keeps it to one place in the code.")
+
 # ------------------------------------------------------------------------------------------------ 6.14
 h2("6.14. Chapter Summary")
 p("The code confirmed the layered design and showed me weaknesses that the diagrams had not. The application runs "
@@ -633,8 +652,9 @@ p("The code confirmed the layered design and showed me weaknesses that the diagr
   "Chapter 3 in UC04. The tables, columns, keys and types of that database are those of the database the application "
   "runs, and the 34 CHECK, 9 UNIQUE and 5 ON DELETE CASCADE rules that I added are marked in the script. The code "
   "skeleton that Visual Paradigm generates from the design is fully implemented, and the design classes, attributes, "
-  "operations and sequence calls agree with the code. On 18 November 2026 the 24 JUnit tests, 36 HTTP checks and 30 "
-  "browser checks passed, and the AI search found the right product first for 29 of 30 labelled queries.")
+  "operations and sequence calls agree with the code. On 15 December 2026 the 24 JUnit tests, 36 HTTP checks and 30 "
+  "browser checks passed again, and in the evaluation of Section 3.12 the AI search found the right product first for "
+  "29 of 30 labelled queries.")
 p("The weaknesses were of different kinds, and I fixed them. My first controllers did the work of services (commit "
   "feab5f3). A slow page load could replace the page the user had moved to, which only the browser run could see "
   "(commit 96dbb93). The design check and a search for callers showed that Product.isAvailable was never called, and "

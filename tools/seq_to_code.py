@@ -29,7 +29,7 @@ JAVA = ROOT / "app" / "src" / "main" / "java"
 STATIC = ROOT / "app" / "src" / "main" / "resources" / "static" / "js"
 VIEW = STATIC / "view"
 ROUTER = STATIC / "app.js"
-FIGURES = {"G5": ("5.9", 96), "G6": ("5.10", 97), "G7": ("5.11", 98), "G9": ("5.12", 99)}
+FIGURES = {"G5": ("5.9", 102), "G6": ("5.10", 103), "G7": ("5.11", 104), "G9": ("5.12", 105)}  # pages of V6 (15/12/2026)
 MOD = r"(?:(?:public|private|protected|static|final|abstract|default|synchronized)\s+)*"
 NOT_METHODS = {"if", "for", "while", "switch", "catch", "return", "new", "try", "synchronized", "else", "do", "throw"}
 

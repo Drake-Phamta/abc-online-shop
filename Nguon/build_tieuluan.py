@@ -222,7 +222,7 @@ def figure(name, caption, width_cm=16, max_h_cm=21):
     return lab
 
 
-def table(caption, rows, widths, size=11, center_cols=(), merge_first=False, header=True):
+def table(caption, rows, widths, size=11, center_cols=(), merge_first=False, header=True, keep=False):
     lab = None
     if caption:
         lab = _label("tab")
@@ -247,7 +247,9 @@ def table(caption, rows, widths, size=11, center_cols=(), merge_first=False, hea
                 shd.set(qn("w:val"), "clear")
                 shd.set(qn("w:fill"), "E7ECF3")
                 cell._tc.get_or_add_tcPr().append(shd)
-        if i < len(rows) - 1 and len(rows) <= 6:
+        # keep=True: a short table stays on one page; the header row always stays with the first data row, so that a
+        # caption and a header never stand alone at the foot of a page
+        if i < len(rows) - 1 and (len(rows) <= 6 or keep or (header and i == 0)):
             for cell in t.rows[i].cells:
                 for para in cell.paragraphs:
                     para.paragraph_format.keep_with_next = True

@@ -18,7 +18,7 @@
   <a href="#a"><b>A</b>Tổng quan dự án</a>
   <a href="#b"><b>B</b>Quy trình phát triển</a>
   <a href="#c"><b>C</b>Diễn tiến của biểu đồ</a>
-  <a href="#all"><b>30</b>Tất cả sơ đồ</a>
+  <a href="#all"><b>33</b>Tất cả sơ đồ</a>
   <a href="#d"><b>D</b>Từ thiết kế đến mã</a>
   <a href="#e"><b>E</b>Cơ sở dữ liệu</a>
   <a href="#ai"><b>AI</b>Tìm kiếm AI</a>
@@ -30,7 +30,7 @@
     <a href="http://localhost:8080/" target="_blank" rel="noopener" data-shop>Mở cửa hàng ↗</a>
     <a href="../Bai_nop/minorthesis_04_10_phamtuananh.pdf">Tiểu luận (PDF)</a>
     <a href="../docs/DEFENSE.md">Hướng dẫn bảo vệ và 50 câu trả lời 🔒</a>
-    <a href="report.vi.html">Kịch bản báo cáo 5 tiêu chí 🔒</a>
+    <a href="report.vi.html">Kịch bản vấn đáp theo 5 tiêu chí 🔒</a>
     <a href="../docs/VP_DEMO.vi.md">Thao tác VP khi demo 🔒</a>
     <a href="compare/index.html">Đối chiếu với bài mẫu 🔒</a>
     <a href="../docs/TRACEABILITY.md">Bảng truy vết đầy đủ</a>
@@ -52,7 +52,7 @@
   được kích hoạt bởi các sự kiện nghiệp vụ, và vòng đời đơn hàng mà mọi vai trò đều thấy ở cùng một trạng thái.</p>
   <div class="grid g4" style="margin:22px 0">
     <div class="card stat"><b>21 / 9</b><span>use case được đặc tả / cài đặt trọn vẹn</span></div>
-    <div class="card stat"><b>30</b><span>biểu đồ gốc của Visual Paradigm trong ba file dự án Phân tích, Mô hình dữ liệu, Thiết kế (file cuối có 29: A10 đã trở thành D1)</span></div>
+    <div class="card stat"><b>33</b><span>biểu đồ gốc của Visual Paradigm trong ba file dự án Phân tích, Mô hình dữ liệu, Thiết kế (file cuối có 32: A10 đã trở thành D1)</span></div>
     <div class="card stat"><b>20</b><span>bảng do Visual Paradigm sinh ra từ biểu đồ lớp (Synchronize)</span></div>
     <div class="card stat"><b>80 / 80</b><span>lớp thiết kế có trong mã nguồn (72 lớp Java, 8 lớp view ở trình duyệt)</span></div>
   </div>
@@ -85,15 +85,15 @@
   <p class="lead">Mỗi giai đoạn tạo ra một mô hình cho giai đoạn sau sử dụng. Các liên kết mở sản phẩm chính của từng giai đoạn.</p>
   <div class="process">
     <div class="phase"><span class="n">01</span><h4>Yêu cầu</h4><p>8 bên liên quan, 28 FR, 10 NFR, 21 use case, quy tắc nghiệp vụ BR01 đến BR13 và các trạng thái giao dịch.</p>
-      <ul><li><a href="../vp/png/R2.png">R2 tổng quan use case</a></li><li><a href="../vp/png/R3.png">R3 phạm vi đã cài đặt</a></li><li><a href="../vp/png/R4.png">R4 đến R8 use case chi tiết</a></li><li><a href="../docs/SPEC.md">SPEC: quy tắc và kiểm thử</a></li></ul></div>
+      <ul><li><a href="../vp/png/B1.png">B1, B2 quy trình As-Is và To-Be (BPMN)</a></li><li><a href="../vp/png/R2.png">R2 tổng quan use case</a></li><li><a href="../vp/png/R3.png">R3 phạm vi đã cài đặt</a></li><li><a href="../vp/png/R4.png">R4 đến R8 use case chi tiết</a></li><li><a href="../docs/SPEC.md">SPEC: quy tắc và kiểm thử</a></li></ul></div>
     <div class="phase"><span class="n">02</span><h4>Phân tích</h4><p>Hệ thống làm gì, nói theo ngôn ngữ nghiệp vụ: biểu đồ hoạt động, lớp với thuộc tính và trách nhiệm, ngữ cảnh.</p>
-      <ul><li><a href="../vp/png/R1.png">R1 biểu đồ ngữ cảnh</a></li><li><a href="../vp/png/A2.png">A1 đến A5 biểu đồ hoạt động</a></li><li><a href="../vp/png/A10.png">A10 lớp phân tích</a></li><li><a href="../vp/png/AI1.png">AI1, AI4 tìm kiếm AI</a></li><li><a href="../vp/1_Analysis.vpp">vp/1_Analysis.vpp</a></li></ul></div>
+      <ul><li><a href="../vp/png/R1.png">R1 biểu đồ ngữ cảnh</a></li><li><a href="../vp/png/A6.png">A6 DFD mức 1</a></li><li><a href="../vp/png/A2.png">A1 đến A5 biểu đồ hoạt động</a></li><li><a href="../vp/png/A10.png">A10 lớp phân tích</a></li><li><a href="../vp/png/AI1.png">AI1, AI4 tìm kiếm AI</a></li><li><a href="../vp/1_Analysis.vpp">vp/1_Analysis.vpp</a></li></ul></div>
     <div class="phase"><span class="n">03</span><h4>Thiết kế</h4><p>Hệ thống được xây dựng như thế nào: biểu đồ lớp có ORM, mô hình dữ liệu và cơ sở dữ liệu được sinh ra, các tầng, lớp kèm phương thức, biểu đồ tuần tự thiết kế.</p>
       <ul><li><a href="../vp/png/D1.png">D1 biểu đồ lớp (ORM)</a>, <a href="../vp/png/D2.png">D2 mô hình dữ liệu được sinh</a></li><li><a href="../vp/png/G1.png">G1 kiến trúc phân tầng</a></li><li><a href="../vp/png/G2c.png">G2 đến G4, G8 lớp thiết kế</a></li><li><a href="../vp/png/G6.png">G5 đến G7, G9 biểu đồ tuần tự thiết kế</a></li><li><a href="../docs/evidence/vp_generation_v5/">cơ sở dữ liệu và mã do VP sinh ra</a></li><li><a href="../vp/2_DataModel.vpp">2_DataModel.vpp</a> · <a href="../vp/3_Design.vpp">3_Design.vpp</a></li></ul></div>
     <div class="phase"><span class="n">04</span><h4>Cài đặt</h4><p>Java 17, Spring Boot, JDBC thuần trên SQLite; các lớp view ở trình duyệt. Package = package thiết kế.</p>
       <ul><li><a href="../app/src/main/java/vn/ptit/ecom/service/OrderService.java">service</a> · <a href="../app/src/main/java/vn/ptit/ecom/dao/Database.java">dao</a></li><li><a href="../app/src/main/java/vn/ptit/ecom/model/order/Order.java">model</a> · <a href="../app/src/main/java/vn/ptit/ecom/controller/OrderController.java">controller</a></li><li><a href="../app/src/main/resources/static/js/view/OrderForm.js">view</a></li><li><a href="../db/schema.sql">db/schema.sql</a></li></ul></div>
     <div class="phase"><span class="n">05</span><h4>Kiểm chứng</h4><p>Các quy tắc, các luồng xử lý và chính thiết kế đều được kiểm thử.</p>
-      <ul><li><a href="../app/src/test/java/vn/ptit/ecom/">24 test JUnit</a></li><li><a href="../tests/smoke_api.py">36 phép kiểm tra API</a></li><li><a href="../docs/evidence/e2e/e2e_result.txt">30 phép kiểm tra trên Edge</a></li><li><a href="../tests/design_vs_code.py">thiết kế so với mã</a> · <a href="../tests/vpgen_vs_code.py">mã do VP sinh so với mã</a></li><li><a href="../docs/evidence/search_eval.txt">đánh giá tìm kiếm AI</a></li></ul></div>
+      <ul><li><a href="../app/src/test/java/vn/ptit/ecom/">24 test JUnit</a></li><li><a href="../tests/smoke_api.py">36 phép kiểm tra API</a></li><li><a href="../docs/evidence/e2e/e2e_result.txt">30 phép kiểm tra trên Edge</a></li><li><a href="../tests/design_vs_code.py">thiết kế so với mã</a> · <a href="../tests/vpgen_vs_code.py">mã do VP sinh so với mã</a> · <a href="../tests/compile_generated.py">biên dịch mã do VP sinh</a></li><li><a href="../docs/evidence/search_eval.txt">đánh giá tìm kiếm AI</a></li></ul></div>
   </div>
 </section>
 
@@ -176,23 +176,26 @@
 
 <!-- ============================================================ ALL DIAGRAMS -->
 <section id="all">
-  <div class="sec-head"><span class="letter">30</span><h2>Tất cả sơ đồ của mô hình VP</h2></div>
-  <p class="lead">Mô hình Visual Paradigm gồm ba file dự án, file sau thêm vào file trước, theo thứ tự trên bảng của giảng viên: PHÂN TÍCH, MÔ HÌNH DỮ LIỆU, THIẾT KẾ. <a href="../vp/1_Analysis.vpp">1_Analysis.vpp</a> có 16 sơ đồ. <a href="../vp/2_DataModel.vpp">2_DataModel.vpp</a> là file 1 cộng D1 và D2 (17 sơ đồ: không có A10, vì A10 đã trở thành D1). <a href="../vp/3_Design.vpp">3_Design.vpp</a> là file 2 cộng các sơ đồ thiết kế: 29 sơ đồ. Ba file có tổng cộng 30 sơ đồ khác nhau, mỗi sơ đồ hiện một lần bên dưới, ở file mà nó xuất hiện đầu tiên, kèm số hình trong tiểu luận. Bấm vào một sơ đồ để mở; phím ← và → lật qua tất cả.</p>
-  <h3>1 Phân tích <span class="note">(16 sơ đồ, <a href="../vp/1_Analysis.vpp">vp/1_Analysis.vpp</a>)</span></h3>
+  <div class="sec-head"><span class="letter">33</span><h2>Tất cả sơ đồ của mô hình VP</h2></div>
+  <p class="lead">Mô hình Visual Paradigm gồm ba file dự án, file sau thêm vào file trước, theo thứ tự trên bảng của giảng viên: PHÂN TÍCH, MÔ HÌNH DỮ LIỆU, THIẾT KẾ. <a href="../vp/1_Analysis.vpp">1_Analysis.vpp</a> có 19 sơ đồ. <a href="../vp/2_DataModel.vpp">2_DataModel.vpp</a> là file 1 cộng D1 và D2 (20 sơ đồ: không có A10, vì A10 đã trở thành D1). <a href="../vp/3_Design.vpp">3_Design.vpp</a> là file 2 cộng các sơ đồ thiết kế: 32 sơ đồ. Ba file có tổng cộng 33 sơ đồ khác nhau, mỗi sơ đồ hiện một lần bên dưới, ở file mà nó xuất hiện đầu tiên, kèm số hình trong tiểu luận. Bấm vào một sơ đồ để mở; phím ← và → lật qua tất cả.</p>
+  <h3>1 Phân tích <span class="note">(19 sơ đồ, <a href="../vp/1_Analysis.vpp">vp/1_Analysis.vpp</a>)</span></h3>
   <div class="shots">
+    <a href="../vp/png/B1.png" class="lbx"><div class="thumb"><img src="../vp/png/B1.png" alt="B1" loading="lazy"></div><span><b>B1</b> · Hình 1.1: Quy trình As-Is từ đơn hàng đến giao hàng (BPMN): website nhận đơn, phần còn lại nhân viên làm bằng tay</span></a>
+    <a href="../vp/png/B2.png" class="lbx"><div class="thumb"><img src="../vp/png/B2.png" alt="B2" loading="lazy"></div><span><b>B2</b> · Hình 1.2: Quy trình To-Be từ đơn hàng đến giao hàng (BPMN): hệ thống kiểm tra giỏ hàng, giữ tồn kho, ghi kết quả thanh toán và giữ dữ liệu mà nhân viên, khách hàng và người quản lý đọc</span></a>
     <a href="../vp/png/R1.png" class="lbx"><div class="thumb"><img src="../vp/png/R1.png" alt="R1" loading="lazy"></div><span><b>R1</b> · Hình 2.7: Biểu đồ ngữ cảnh: hệ thống, tám tác nhân ngoài và dữ liệu đi qua ranh giới</span></a>
-    <a href="../vp/png/R2.png" class="lbx"><div class="thumb"><img src="../vp/png/R2.png" alt="R2" loading="lazy"></div><span><b>R2</b> · Hình 1.1: Biểu đồ use case tổng quan: 21 use case, include và extend có điểm mở rộng</span></a>
+    <a href="../vp/png/R2.png" class="lbx"><div class="thumb"><img src="../vp/png/R2.png" alt="R2" loading="lazy"></div><span><b>R2</b> · Hình 1.3: Biểu đồ use case tổng quan: 21 use case, include và extend có điểm mở rộng</span></a>
     <a href="../vp/png/R3.png" class="lbx"><div class="thumb"><img src="../vp/png/R3.png" alt="R3" loading="lazy"></div><span><b>R3</b> · Biểu đồ use case phạm vi đã cài đặt: các use case của bản mẫu và tác nhân của chúng (không có trong tiểu luận; mục 6.1 liệt kê phạm vi)</span></a>
-    <a href="../vp/png/R4.png" class="lbx"><div class="thumb"><img src="../vp/png/R4.png" alt="R4" loading="lazy"></div><span><b>R4</b> · Hình 1.2: Use case chi tiết: tài khoản</span></a>
-    <a href="../vp/png/R5.png" class="lbx"><div class="thumb"><img src="../vp/png/R5.png" alt="R5" loading="lazy"></div><span><b>R5</b> · Hình 1.3: Use case chi tiết: danh mục và tồn kho</span></a>
-    <a href="../vp/png/R6.png" class="lbx"><div class="thumb"><img src="../vp/png/R6.png" alt="R6" loading="lazy"></div><span><b>R6</b> · Hình 1.4: Use case chi tiết: mua hàng và thanh toán, include và extend của UC07</span></a>
-    <a href="../vp/png/R7.png" class="lbx"><div class="thumb"><img src="../vp/png/R7.png" alt="R7" loading="lazy"></div><span><b>R7</b> · Hình 1.5: Use case chi tiết: xử lý đơn hàng</span></a>
-    <a href="../vp/png/R8.png" class="lbx"><div class="thumb"><img src="../vp/png/R8.png" alt="R8" loading="lazy"></div><span><b>R8</b> · Hình 1.6: Use case chi tiết: đánh giá, khuyến mãi và báo cáo</span></a>
+    <a href="../vp/png/R4.png" class="lbx"><div class="thumb"><img src="../vp/png/R4.png" alt="R4" loading="lazy"></div><span><b>R4</b> · Hình 1.4: Use case chi tiết: tài khoản</span></a>
+    <a href="../vp/png/R5.png" class="lbx"><div class="thumb"><img src="../vp/png/R5.png" alt="R5" loading="lazy"></div><span><b>R5</b> · Hình 1.5: Use case chi tiết: danh mục và tồn kho</span></a>
+    <a href="../vp/png/R6.png" class="lbx"><div class="thumb"><img src="../vp/png/R6.png" alt="R6" loading="lazy"></div><span><b>R6</b> · Hình 1.6: Use case chi tiết: mua hàng và thanh toán, include và extend của UC07</span></a>
+    <a href="../vp/png/R7.png" class="lbx"><div class="thumb"><img src="../vp/png/R7.png" alt="R7" loading="lazy"></div><span><b>R7</b> · Hình 1.7: Use case chi tiết: xử lý đơn hàng</span></a>
+    <a href="../vp/png/R8.png" class="lbx"><div class="thumb"><img src="../vp/png/R8.png" alt="R8" loading="lazy"></div><span><b>R8</b> · Hình 1.8: Use case chi tiết: đánh giá, khuyến mãi và báo cáo</span></a>
     <a href="../vp/png/A1.png" class="lbx"><div class="thumb"><img src="../vp/png/A1.png" alt="A1" loading="lazy"></div><span><b>A1</b> · Hình 2.2: Biểu đồ hoạt động UC06 Manage Shopping Cart</span></a>
     <a href="../vp/png/A2.png" class="lbx"><div class="thumb"><img src="../vp/png/A2.png" alt="A2" loading="lazy"></div><span><b>A2</b> · Hình 2.3: Biểu đồ hoạt động UC07 Place Order / Checkout (lane khách hàng và hệ thống)</span></a>
     <a href="../vp/png/A3.png" class="lbx"><div class="thumb"><img src="../vp/png/A3.png" alt="A3" loading="lazy"></div><span><b>A3</b> · Hình 2.4: Biểu đồ hoạt động UC08 Make Payment (lane khách hàng, hệ thống, nhà cung cấp thanh toán)</span></a>
     <a href="../vp/png/A4.png" class="lbx"><div class="thumb"><img src="../vp/png/A4.png" alt="A4" loading="lazy"></div><span><b>A4</b> · Hình 2.5: Biểu đồ hoạt động UC09 Track Order</span></a>
     <a href="../vp/png/A5.png" class="lbx"><div class="thumb"><img src="../vp/png/A5.png" alt="A5" loading="lazy"></div><span><b>A5</b> · Hình 2.6: Biểu đồ hoạt động UC14 Process Orders (lane nhân viên bán hàng, hệ thống, đơn vị vận chuyển)</span></a>
+    <a href="../vp/png/A6.png" class="lbx"><div class="thumb"><img src="../vp/png/A6.png" alt="A6" loading="lazy"></div><span><b>A6</b> · Hình 2.8: DFD mức 1: bảy tiến trình, sáu kho dữ liệu và tám tác nhân ngoài của biểu đồ ngữ cảnh</span></a>
     <a href="../vp/png/A10.png" class="lbx"><div class="thumb"><img src="../vp/png/A10.png" alt="A10" loading="lazy"></div><span><b>A10</b> · Hình 2.1: Biểu đồ lớp phân tích: các khái niệm nghiệp vụ với tên thuộc tính (không kiểu, không id), thao tác, bản số và tên quan hệ; Product có bốn lớp con, Customer hai, Payment hai</span></a>
     <a href="../vp/png/AI1.png" class="lbx"><div class="thumb"><img src="../vp/png/AI1.png" alt="AI1" loading="lazy"></div><span><b>AI1</b> · Hình 3.1: Biểu đồ use case của tìm kiếm AI: UC04 trừu tượng với ba cách tìm (generalization), include và extend</span></a>
     <a href="../vp/png/AI4.png" class="lbx"><div class="thumb"><img src="../vp/png/AI4.png" alt="AI4" loading="lazy"></div><span><b>AI4</b> · Hình 3.2: Thành phần AI trong shop: ba phần của nó và các phần của shop mà nó làm việc cùng</span></a>

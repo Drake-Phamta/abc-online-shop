@@ -5,9 +5,10 @@ chapter("Analysis")
 p("This chapter is the Analysis file of the project, vp/1_Analysis.vpp. The models are kept in three Visual "
   "Paradigm files, Analysis, Data Model and Design, and each file adds to the one before: Chapter 4 is the Data "
   "Model file and Chapter 5 the Design file. The Analysis file starts from the requirements, business rules and use "
-  "cases of Chapter 1 and holds three kinds of model. Section 2.1 is the class diagram, the business concepts and how "
+  "cases of Chapter 1 and holds four kinds of model. Section 2.1 is the class diagram, the business concepts and how "
   "they are related; Section 2.2 the activity diagrams of the central use cases; Section 2.3 the context diagram, the "
-  "boundary of the system and the information that crosses it. Analysis models say what the shop must know and do, "
+  "boundary of the system and the information that crosses it; and Section 2.4 the level-1 data flow diagram, which "
+  "opens the context diagram into processes and data stores. Analysis models say what the shop must know and do, "
   "not how a program stores or computes it, so they have no types, keys, screens or tables.")
 
 # ======================================================================= 2.1
@@ -208,7 +209,7 @@ p(f"Figure {nf()} shows the information that crosses this boundary. The system i
   "Administrator / Staff; the administrator, the sales staff and the warehouse staff exchange different data with "
   "the system (catalogue updates, order status changes, stock updates), so the combined entity became three.")
 landscape()
-figure("vp/png/R1.png", "System context diagram of ABC Online Shop: the system, its eight external entities and the data that crosses the boundary (diagram R1)", width_cm=26.5, max_h_cm=14)
+F_R1 = figure("vp/png/R1.png", "System context diagram of ABC Online Shop: the system, its eight external entities and the data that crosses the boundary (diagram R1)", width_cm=26.5, max_h_cm=14)
 portrait()
 p(f"Table {nt()} lists the flows of each external entity, together with the use cases of Chapter 1 in which they "
   "occur.", keep=True)
@@ -227,9 +228,31 @@ p("The boundary looked like a formality at the time, but it saved work later. Be
   "the payment use case only sends a request and records a status, and the Payment class of Chapter 5 has no "
   "card-handling logic.")
 
-h2("2.4. Chapter Summary")
+h2("2.4. Data Flow Diagram (Level 1)")
+p(f"The context diagram treats the system as one process. The level-1 data flow diagram opens it (Figure {nf()}, "
+  "diagram A6, on the next page) into seven processes and six data stores, with the same eight external entities. "
+  "The processes follow a purchase: 1 manage accounts and customer records, 2 browse and search the catalogue, 3 "
+  "manage the cart, 4 place, pay and track orders, 5 fulfil orders, 6 maintain the catalogue and the stock, and 7 "
+  "produce reports. The stores D1 to D6 hold customers, the catalogue, carts, orders, payments and shipments, the "
+  "six groups of tables of Chapter 4.")
+p(f"A level-1 diagram must be balanced with its context diagram: every flow that crosses the boundary in Figure "
+  f"{F_R1} reaches the same external entity here, and no new flow appears. I checked it flow by flow against Table "
+  "2.3. The flows of the staff and the partners keep their names; the customer's two flows are split into the pairs "
+  "of processes 1 to 4, which together carry the same account, search, cart and order data and the same answers.")
+p("Sales Staff and the stores D1 to D5 are drawn twice, next to the processes that use them, as the note in the "
+  "figure says, so that no flow crosses the page. A store is only ever connected to a process: no entity reads a "
+  "store and no data flows between two stores, the two mistakes I checked first. Where two flows still cross, the "
+  "vertical one is drawn with a gap.")
+p("The DFD follows where data comes from and where it is kept, not who does a step or when, which the activity "
+  "diagrams of Section 2.2 show. The AI search is part of process 2 here; Section 3.6 opens it into its own data flow.")
+landscape()
+figure("vp/png/A6.png", "Level-1 data flow diagram: seven processes, six data stores and the eight external entities of the context diagram (diagram A6)", width_cm=25.5, max_h_cm=15.5)
+portrait()
+
+h2("2.5. Chapter Summary")
 p("The Analysis file holds the class diagram with twenty business classes, the activity diagrams of the five "
-  "central use cases that change data, and the context diagram with eight external entities. The main lesson is that "
+  "central use cases that change data, the context diagram with eight external entities and the level-1 data flow "
+  "diagram that opens it, besides the As-Is and To-Be processes of Sections 1.6 and 1.8. The main lesson is that "
   "the models check each other: the class model found the product problem that the use case text hid, the activity "
   "of UC07 showed that payment is conditional, and the tracking flow asked for a status history that no class held. "
   "Chapter 4 continues the class diagram into the Data Model file, after Chapter 3 applies the same analysis to the "

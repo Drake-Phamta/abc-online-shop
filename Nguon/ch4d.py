@@ -210,17 +210,52 @@ p("VP writes keys, types and NOT NULL only. The data model holds no rule such as
 
 # ======================================================================= 4.4
 h2("4.4. Normalization")
-p(f"The tables of Figure {F_D2} are in third normal form, with the exceptions that Table {nt()} names.", keep=True)
-table("Normal forms and the data model", [
-    ["Form", "What the model does", "Where to see it"],
-    ["1NF", "Every column holds one value. Repeating groups have tables of their own: the lines of a cart and of an order, the events of an order, the addresses of a customer.", "CartItem, OrderItem, OrderEvent, Address"],
-    ["2NF", "Every table has a single-column primary key, so no column can depend on part of a key.", "Table 4.2"],
-    ["3NF", "Every column depends on the key and on nothing else, with two intended exceptions. OrderItem keeps the product name and the unit price of the purchase, copies of Product on purpose, because a past order must not change when the catalogue does (BR03). Orders keeps the subtotal, discount, shipping fee and total, which can be computed from the lines; they are the amounts the customer confirmed, and a CHECK keeps the total equal to subtotal minus discount plus fee.", "OrderItem and Orders tables"],
-], [1.6, 10.4, 4.0], size=10)
-p("Take one table with a row for each ordered item instead of Orders and OrderItem. It would repeat the order date, "
-  "the status, the address and the totals on every row, and changing the status of one order would need an update on "
-  "every row of that order. Orders and OrderItem are separate tables for this reason: the order data is stored once, "
-  "and each item row stores only what belongs to the item.")
+p(f"The tables of Figure {F_D2} did not come from normalization. They came from classes, and normalization is the "
+  "check that the class model did not hide a badly shaped table. The order is where such a table usually hides, so I "
+  "ran the check on it: I started from the order slip of the manual process (Section 1.6), normalized it step by "
+  "step, and compared the result with the generated tables.")
+h3("4.4.1. From an order slip to third normal form")
+p(f"A slip holds one order: the customer, the delivery address, a list of lines and the amounts. Written as one "
+  f"relation it is not even in first normal form, because the lines are a repeating group inside the row. Table "
+  f"{nt()} shows the steps; the key of each relation is named after it.", keep=True)
+T_NORM = table("Normalizing the order slip", [
+    ["Form", "Relations", "What the step removes"],
+    ["Unnormalized", "OrderSlip(OrderNo, OrderDate, Status, CustomerEmail, CustomerName, CustomerPhone, DeliveryAddress, Lines{Sku, ProductName, UnitPrice, Quantity}, Subtotal, Discount, ShippingFee, Total)", "Nothing yet: one row holds a list of lines."],
+    ["1NF", "OrderLine(OrderNo, Sku, OrderDate, Status, CustomerEmail, CustomerName, CustomerPhone, DeliveryAddress, ProductName, UnitPrice, Quantity, Subtotal, Discount, ShippingFee, Total), key (OrderNo, Sku)", "The repeating group: one row for each line, so every column holds one value."],
+    ["2NF", "Order(OrderNo, OrderDate, Status, CustomerEmail, CustomerName, CustomerPhone, DeliveryAddress, Subtotal, Discount, ShippingFee, Total); OrderLine(OrderNo, Sku, ProductName, UnitPrice, Quantity); Product(Sku, Name, Price)", "Partial dependencies: the order columns depend on OrderNo alone, the current name and price of a product on Sku alone."],
+    ["3NF", "Customer(CustomerEmail, CustomerName, CustomerPhone); Order(OrderNo, CustomerEmail, OrderDate, Status, DeliveryAddress, Subtotal, Discount, ShippingFee, Total); OrderLine and Product as in 2NF", "The transitive dependency OrderNo → CustomerEmail → CustomerName, CustomerPhone."],
+    ["Generated", f"Customer, Address, Orders, OrderItem and Product of Figure {F_D2}", "Nothing more: the same split, with ids as keys and the address as a table of its own."],
+], [1.9, 9.4, 4.7], size=8.5)
+p(f"Two things in Table {T_NORM} needed a decision. The name and the unit price stay on the line after the 2NF step, "
+  "although Product has a name and a price too. They are not the same facts: the line keeps the name and the price "
+  "at checkout, which depend on the order and the product together, while Product keeps the current ones (BR03). "
+  "And the generated tables differ from the 3NF result in two ways that normalization does not ask for. The keys are "
+  "ids instead of OrderNo, Sku and CustomerEmail, because a key that a person can change would have to be changed in "
+  "every table that refers to it; Sku and Email stay unique, as candidate keys. The address is a table of its own "
+  "because a customer keeps several addresses and chooses one at checkout (BR06), not because of a dependency.")
+p("The 1NF relation also shows why Orders and OrderItem must be separate tables. It repeats the order data on "
+  "every line, and that causes the three classic anomalies. An update anomaly: changing the status of an order "
+  "means changing every one of its lines, and a missed line leaves one order with two statuses. An insertion "
+  "anomaly: the key contains Sku, so an order cannot be stored before it has a line, and a customer cannot be "
+  "stored before ordering. A deletion anomaly: removing the last line of an order removes the order, and removing "
+  "a customer's only order removes the customer's name and phone with it.")
+h3("4.4.2. Keys, dependencies and constraints of the order tables")
+p(f"Table {nt()} states the candidate keys, the functional dependencies and the integrity constraints of the two "
+  "tables of an order as the running database has them; the CHECK and UNIQUE rules are the ones that Section 5.3 "
+  "adds by hand.", keep=True)
+table("Keys, functional dependencies and constraints of Orders and OrderItem", [
+    ["Table", "Candidate keys", "Functional dependencies", "Integrity constraints"],
+    ["Orders", "OrderId only; the code ORD-000123 that a customer sees is formatted from it, so it is not a second key", "OrderId → CustomerId, AddressId, OrderDate, Status, PaymentMethod, Subtotal, Discount, ShippingFee, TotalAmount; and Subtotal, Discount, ShippingFee → TotalAmount", "Primary key; foreign keys to Customer and Address; NOT NULL on every column; CHECK on Status (seven states) and PaymentMethod (CARD, COD), Subtotal > 0, Discount >= 0, ShippingFee >= 0 and TotalAmount = Subtotal - Discount + ShippingFee"],
+    ["OrderItem", "OrderItemId, and (OrderId, ProductId), because a product appears once in an order", "OrderItemId → OrderId, ProductId, ProductName, Quantity, UnitPrice; (OrderId, ProductId) → the same columns", "Primary key; foreign keys to Orders and Product; UNIQUE (OrderId, ProductId); CHECK Quantity > 0 and UnitPrice > 0; NOT NULL on every column"],
+], [1.9, 3.6, 5.3, 5.2], size=9)
+p("Orders is in third normal form except for one dependency that I kept on purpose: TotalAmount follows from the "
+  "other three amounts. It is the amount the customer confirmed at checkout and the amount the payment provider "
+  "charges, so I store it and let the CHECK guarantee that it cannot disagree with its parts. An order of five "
+  "products is one row of Orders and five rows of OrderItem, linked by the foreign key OrderId, and the DAO reads it "
+  "back in that shape: OrderDAOImpl.findById (Section 6.4) reads the row of Orders and then the lines, events, "
+  "payments and shipment with the same OrderId, and builds one Order object that holds them in lists. The object "
+  "and the rows are therefore not the same thing: an Order knows its lines, while the row of Orders does not, and "
+  "the foreign key in OrderItem points the other way.")
 
 h2("4.5. Chapter Summary")
 p("The Data Model file adds types, identifiers, multiplicities, role names, «ORM Persistable» and Table per subclass "

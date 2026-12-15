@@ -266,6 +266,7 @@ window.ABC_PAGES = {
   "showcase/assets/showcase.css": "f",
   "showcase/assets/showcase.js": "f",
   "showcase/build_pages.py": "f",
+  "tests/compile_generated.py": "f",
   "tests/design_vs_code.py": "f",
   "tests/e2e/run_e2e.mjs": "f",
   "tests/search_eval.py": "f",
